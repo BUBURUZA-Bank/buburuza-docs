@@ -10,8 +10,8 @@
   "navbar": {
     "primary": {
       "type": "button",
-      "href": "/quickstart",
-      "label": "Get started"
+      "href": "https://auth.buburuza.com/",
+      "label": "Get Started"
     },
     "links": [
       {
@@ -19,8 +19,8 @@
         "label": "Support"
       },
       {
-        "href": "https://github.com/BUBURUZA-Bank",
-        "label": "GitHub"
+        "href": "https://www.buburuza.com",
+        "label": "Website"
       }
     ]
   },
