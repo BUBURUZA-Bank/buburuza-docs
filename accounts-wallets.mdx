@@ -1,63 +1,64 @@
 ---
-title: "Accounts and Wallets"
-description: "The payment account a verified space receives, the wallets it holds, and how balances are reported."
+title: "Accounts and balances"
+description: "What each account in your space holds, and how your available and total balances are worked out."
 ---
 
-## The payment account
+Open **Accounts** to see every account in your space with its balance and the amount available.
 
-Each verified space — company or personal — has exactly one **payment account**. It is provisioned automatically when verification passes; there is nothing to request. The account is the umbrella for everything money-related in that space: its wallets, its balances, and the documents that describe it.
-
-| Property | What it tells you |
+| Account | What it holds |
 | --- | --- |
-| `status` | Where provisioning has got to. Money movement opens only once the account is active |
-| `money_movement_enabled` | Whether funding, transfers, and payouts are permitted right now |
-| `legal_entity` | The verified company or individual the account belongs to |
+| **Fiat account** | Dollars, and other currencies where offered. It has its own details for receiving bank transfers |
+| **Stablecoin account** | Stablecoins in your **Primary wallet** |
+| **Crypto Custody** | Crypto that Buburuza holds for you, where [available](/guides/crypto-features) |
+| **Cards** | The money on your card balances |
 
-An account can be active while a particular rail is still closed. Account status answers "can this space move money at all"; rail standing answers "over which route" — see [Money movement](/payments).
+## Fiat account
 
-## Wallets
+Your fiat account includes **Checking**. It can also include **Savings**, a separate place to keep money apart. Savings doesn't pay interest.
 
-An account holds wallets of two kinds.
+To open another one, choose **Accounts → Add account**. Your plan sets how many accounts you can have. The Plans page shows the number.
 
-| Kind | Receives over | Holds |
-| --- | --- | --- |
-| `fiat` | Payment rails, using per-rail deposit instructions | A balance in a supported currency |
-| `stablecoin` | A deposit address, on a named chain | Third-party stablecoins |
+## Stablecoin account
 
-A first fiat wallet and a first stablecoin wallet are created when the account activates. You can add more wallets to the same account as you need them.
+Your **Primary wallet** shows each coin and its network. The app lists the coins and networks you can use.
 
 <Warning>
-  Buburuza does not issue a stablecoin. A stablecoin wallet holds assets issued by other parties, USDC by default. The issuer of the asset, not Buburuza, stands behind its value and its redemption.
+  In the U.S. and Canada, you can use USDC only. A coin on one network isn't the same as that coin on another network. Always check both.
 </Warning>
 
-## Balances
+Buburuza doesn't issue stablecoins. The company that issues a stablecoin is responsible for its value and redemption.
 
-Every balance is reported as a **decimal string**, not a floating-point number, so no value is lost on the way to your code. Each wallet reports three components:
+<a id="balances" />
+## Available and total balance
 
-| Component | Meaning |
+| Balance | What it means |
 | --- | --- |
-| `available` | What you can spend right now |
-| `pending` | Money in flight — deposits that have not settled yet |
-| `hold` | Amounts reserved against operations already under way |
+| **Available** | What you can use now. It is your balance minus money held for payments waiting for approval, pending items and anything in Earn |
+| **Held** | Money set aside for a payment that is waiting for approval. It is released if the payment is declined or expires |
+| **Pending** | Money that hasn't settled yet |
+| **Total balance** | Everything in the space, including stablecoins and crypto at their current value and money on card balances |
 
-`available` is the only figure a payment is priced and authorised against. A balance you can see in `pending` cannot be spent until it settles.
+Every screen shows the same available amount. Pending card purchases reduce the card's balance, not your account.
 
-## Statements and letters
+### When a balance goes below zero
 
-Two documents are produced per account:
+A sender's bank can take back a payment after it reached your account. If you have already used the money, your balance can go below zero until you cover it. Buburuza doesn't offer overdrafts.
 
-- an **account statement** for a period you choose,
-- a **bank letter** confirming the account's details, for counterparties who ask for one before paying you.
+### When a statement shows a different balance
 
-## What gates an account
+A statement includes settled transactions up to its end date. The app also shows pending items and money held for approval. Compare the same account on the same date.
 
-Two things stand between a space and money movement, and they fail differently:
+## See how your money is split
 
-1. **Verification.** Until it passes, the account does not exist and no money can move.
-2. **Tier.** A company verified at a lighter tier may be able to receive funds while outbound movement stays closed. The dashboard shows which applies to you.
+**Allocation** shows how your money is divided between fiat, stablecoins and crypto. You can set targets there, or choose **Rebalance** to move money between your own accounts. Card balances aren't included.
 
 ## Related
 
-<Card title="Money movement" icon="arrow-right-arrow-left" href="/payments">
-  What you can do once a wallet holds a balance.
-</Card>
+<CardGroup cols={2}>
+  <Card title="Account details and letters" icon="file-lines" href="/guides/account-details">
+    Get the details to give a sender and proof of your account.
+  </Card>
+  <Card title="Move and convert money" icon="arrow-right-arrow-left" href="/guides/move-between-accounts">
+    Transfer between your accounts, change currency or set rules.
+  </Card>
+</CardGroup>

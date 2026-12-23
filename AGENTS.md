@@ -33,12 +33,11 @@ in the repository, that you would not show a customer or a competitor.
 | Path | What it is |
 | --- | --- |
 | `docs.json` | Theme, colours, fonts, navbar and the whole navigation (three tabs: Get started, Product guides, Support and legal) |
-| `index.mdx`, `introduction.mdx`, `quickstart.mdx` | Overview group |
-| `onboarding-and-security.mdx` | Account setup: signup, credential enrolment, verification |
-| `guides/index.mdx`, `guides/account-access.mdx`, `guides/settings-and-support.mdx` | Current product guides |
-| `accounts-wallets.mdx`, `payments.mdx`, `team.mdx`, `support.mdx` | Current product pages |
+| `index.mdx`, `introduction.mdx` | Overview group |
+| `quickstart.mdx`, `onboarding-and-security.mdx`, `guides/find-your-way.mdx` | Account setup: open an account, verify, find things in the app |
+| `accounts-wallets.mdx`, `payments.mdx`, `team.mdx`, `support.mdx` | Main product pages. Their URLs are older than their titles; keep them |
+| `guides/*.mdx` | Product guides, each in one navigation group. They follow the published Help Center articles |
 | `compliance-security.mdx`, `legal.mdx` | Trust and legal. `legal.mdx` states what Buburuza is and is not, who holds which permission and what is not offered; it says it governs any conflicting page |
-| `guides/*.mdx` (the other twenty) | Restored draft references: title starting `Draft reference:`, description `Restored draft reference. This page is not current product guidance.`, a `<Warning>` banner, and no navigation entry |
 | `.mintignore` | Files Mintlify must not publish (gitignore syntax) |
 | `.github/workflows/docs-safety.yml` | The only CI workflow in the repository |
 | `.github/CODEOWNERS` | `* @dklabukov @atestmirror @jacknewbile @maksimov1` |
@@ -86,8 +85,9 @@ already made on this site.
   licensed partners; it issues no stablecoin (wallets hold third-party assets, USDC by default). The
   exact prohibited formulations are listed only in `.github/workflows/docs-safety.yml` — read them there
   and never quote them in any other file, because the scan covers every file except that workflow.
-- **Anything not offered or not enabled in production.** Cards, lending and credit, interest, insurance
-  and similar products are not offered. A capability that exists in code but is switched off in the
+- **Anything not offered or not enabled in production.** Interest on balances, insurance and
+  investment advice are not offered. Card, Earn and loan pages say who can use them and link to the
+  eligibility page instead of listing countries. A capability that exists in code but is switched off in the
   production configuration (for example payment rails beyond those enabled there) is not described as
   available. Do not promise behaviour that production does not enforce.
 - **The internal platform surface.** No endpoints, request or response shapes, error codes, bearer or
@@ -101,7 +101,6 @@ already made on this site.
   product code or its configuration, leave it out rather than guess. Remember that a count of routes or
   features goes stale; prefer describing what the user sees.
 - **Speculation and plans.** No roadmap, "coming soon" promises or unbuilt features presented as real.
-  Restored drafts stay clearly labelled as drafts, out of the navigation.
 
 ## What CI enforces
 
@@ -145,10 +144,10 @@ Required checks (repository ruleset "Required status checks", on `main`): `Check
   one line with a Markdown-escaped asterisk, so it matches nothing. Do not rely on a `drafts/` directory
   or a `.draft.mdx` suffix to keep a page private: fix the file (one pattern per line, no backslash) in the
   PR that first needs it, and check the preview.
-- **Draft references are live.** The twenty restored drafts under `guides/` are reachable by URL (for
-  example `docs.buburuza.com/guides/crypto-loans`). Keep the `Draft reference:` title, the description
-  and the `<Warning>` banner on each; to withdraw one entirely, delete it or add it to `.mintignore`.
-- **`support` sits in two navigation groups** (Product guides → Help and settings, and Support and
+- **Removed pages keep a redirect.** Old guide URLs are listed under `redirects` in `docs.json`. When you
+  move or delete a page, add its old URL there. Pages also carry `<a id>` anchors that other pages link to;
+  run `mint broken-links --check-anchors` before removing one.
+- **`support` sits in two navigation groups** (Product guides → Settings and services, and Support and
   legal → Support). Moving or renaming the page means editing both entries.
 - **`README.md` is stale**: it still describes `api/*.mdx` and a Developer tab, removed on 2026-09-07.
 - **Never run a global find-and-replace on the brand name.** One replaced a substring of "Buburuza" with
@@ -164,7 +163,6 @@ Required checks (repository ruleset "Required status checks", on `main`): `Check
 1. Every changed statement is true of the product customers use today; nothing internal, unverified,
    unreleased or regulated slipped in (re-read "What must never be published").
 2. `mint dev` renders every changed page; `mint broken-links` reports nothing.
-3. New pages are in `docs.json`, or are deliberately hidden drafts with the draft title, description and
-   banner; nothing private relies on `.mintignore` without checking the preview.
+3. New pages are in `docs.json`; nothing private relies on `.mintignore` without checking the preview.
 4. The `docs-safety` step passes locally.
 5. `git diff --check` clean; PR in English, ready for review; the Mintlify preview read page by page.

@@ -1,86 +1,89 @@
 ---
-title: "Quickstart"
-description: "From signup to a first payment: create an account, verify, fund a wallet, and send."
+title: "Open your account"
+description: "Create your login, choose a space, finish setting up and send your first payment."
 ---
 
-This is the shortest path through the platform.
+Open your account in the app on your phone or at [app.buburuza.com](https://app.buburuza.com) on a computer.
 
-<Note>
-  Before you start: onboarding serves companies registered in the **US or Canada** and individuals resident in those countries. If neither applies, verification cannot be completed.
-</Note>
-
-## 1. Create your account
+## 1. Create your login
 
 <Steps>
-  <Step title="Enter your email">
-    Sign up with an email address and confirm the one-time code sent to it.
+  <Step title="Choose Open an account">
+    To look around with sample data first, choose **I just want to browse**.
   </Step>
-  <Step title="Enroll a credential">
-    Register a **passkey**. If your device cannot use passkeys, enroll a **TOTP authenticator** instead. There is no password at any point.
+  <Step title="Enter your details">
+    Enter your legal name, email, mobile number and country of residence. Then accept the Terms and Privacy Policy.
   </Step>
-  <Step title="Save your recovery codes">
-    You are shown single-use recovery codes once. They are the only way back in if you lose every credential — store them somewhere you can reach without your device.
+  <Step title="Enter your codes">
+    Enter the 6-digit code sent to your email. Then enter the code sent to your phone.
   </Step>
-</Steps>
-
-## 2. Open a space and verify
-
-Choose which kind of space you need. You can create the other one later.
-
-<Tabs>
-  <Tab title="Company space (KYB)">
-    1. Enter the legal representative's name and the company name.
-    2. Review the document checklist shown for your country of registration.
-    3. Complete the hosted verification flow for the company and its associated persons.
-    4. Wait for the payment account to be provisioned — it is automatic once verification passes.
-  </Tab>
-  <Tab title="Personal space (KYC)">
-    1. Open your personal space from the space switcher.
-    2. State your country of residence — this selects the verification profile.
-    3. Complete the hosted verification flow for yourself.
-    4. Wait for the payment account to be provisioned.
-  </Tab>
-</Tabs>
-
-<Tip>
-  You can pause and resume at any point; progress is saved per step. The dashboard shows the live verification status, and a reviewer's decision arrives asynchronously — there is no instant approval.
-</Tip>
-
-## 3. Fund the account
-
-Once the payment account is active:
-
-1. Open the account and choose a **funding method** for the wallet you want to fund.
-2. Fetch the **deposit instructions** for that method. For a fiat rail you get the account details to pay into; for crypto you get a deposit address, with its chain and asset.
-3. Send the funds from your bank or wallet.
-
-Inbound money appears in your transaction list on its own once it clears. There is no deposit step to perform on the platform side.
-
-## 4. Send your first payment
-
-<Steps>
-  <Step title="Price it first">
-    Request a **fee preview** for the transfer or payout. You get a quote carrying a `fee_quote_id`, the net amount, the fee, and the total that will be debited.
+  <Step title="Accept the agreements">
+    Read the agreements shown for your country. Tick each one to continue.
   </Step>
-  <Step title="Confirm against the quote">
-    Submit the payment with that `fee_quote_id`. The quote is single-use and expires ten minutes after it is issued; if it lapses, request a new one.
-  </Step>
-  <Step title="Track it">
-    Follow the payment in your transaction list. Every money event — funding, transfer, payout, fee — appears there with its own kind and status.
+  <Step title="Secure your login">
+    On the web, create a passkey. If your device can't use one, use a 2FA code. On your phone, use Face ID, or choose **Not now** and use a 2FA code.
   </Step>
 </Steps>
 
 <Note>
-  The fee is charged **on top** of the amount you enter. The recipient receives exactly the amount you typed, and your wallet is debited that amount plus the fee.
+  Choose your country of residence carefully. It decides which products you can use. After your account opens, a change needs a review by our team.
 </Note>
 
-## Next
+## 2. Choose your space
 
-<CardGroup cols={2}>
-  <Card title="Money movement" icon="arrow-right-arrow-left" href="/payments">
-    Rails, endorsements, fee quotes, and payout mechanics in full.
-  </Card>
-  <Card title="Teams and spaces" icon="users" href="/team">
-    Invite colleagues, assign roles, and switch spaces.
-  </Card>
-</CardGroup>
+| Space | Choose it for |
+| --- | --- |
+| **Personal** | Your own money |
+| **Family** | A household, with members and cardholders |
+| **Business** | A company, a sole trader or a charity |
+
+You can add other spaces later. See [What Buburuza is](/introduction#spaces).
+
+## 3. Verify
+
+Have your identity document ready and be prepared to take a selfie. Companies also need their formation documents. See [Verify your identity](/onboarding-and-security).
+
+Moving money stays locked until verification is complete. The status on your dashboard shows where you are.
+
+## 4. Finish setting up
+
+Open **Configure** in the sidebar. On your phone, open **More → App → Set up**. The checklist covers your team, cards, bank, security, language and notifications.
+
+You can skip a step and come back to it. Configure stays in the sidebar until you finish.
+
+Every space opens on the Free plan. You don't choose a plan to sign up. When you need more, compare the paid plans, monthly or yearly, in the app. See [Plans and billing](/guides/plans-and-billing).
+
+## 5. Add money and send your first payment
+
+<Steps>
+  <Step title="Add money">
+    Choose **Receive** and pick an account. Give the details to the sender, or use them from your own bank. See [Receive money](/guides/receive-money).
+  </Step>
+  <Step title="Wait until it is available">
+    A pending transfer can't be spent yet. Check your available balance.
+  </Step>
+  <Step title="Send">
+    Choose **Send**, pick a recipient and enter the amount. Read the review screen before you confirm. See [Send a payment](/payments).
+  </Step>
+</Steps>
+
+## If something goes wrong
+
+<AccordionGroup>
+  <Accordion title="The email code didn't arrive">
+    Check the address on the screen and your spam folder. Wait for the timer, ask for a new code and use the newest one.
+  </Accordion>
+  <Accordion title="The text message didn't arrive">
+    Check the country code and the number, then ask for a new code. Texts can be slow while you are roaming.
+  </Accordion>
+  <Accordion title="My email is already in use">
+    Sign in instead. A second login doesn't give you access to the first one.
+  </Accordion>
+  <Accordion title="I can't continue from the agreements">
+    Every agreement needs a tick. If saving fails, check your connection and choose **Try again**.
+  </Accordion>
+</AccordionGroup>
+
+<Warning>
+  Never share a sign-in code with anyone, including Buburuza Support.
+</Warning>

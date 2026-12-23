@@ -1,53 +1,71 @@
 ---
-title: "Sign in and protect your account"
-description: "Use passwordless sign-in, manage your credentials and review sessions."
-sidebarTitle: "Account access"
+title: "Sign in and stay secure"
+description: "Sign in with a passkey or 2FA code, manage your devices and act fast if something looks wrong."
 ---
-
-Buburuza uses passwordless account sign-in. There is no account login password to change or reset. These instructions cover the current web flow; mobile labels may differ. Use only the options shown by your app.
 
 <a id="sign-in" />
 ## Sign in
 
-1. Open the official Buburuza app from your usual trusted entry point.
-2. Use the sign-in method offered for your existing account: a passkey or an email one-time code.
-3. If an authenticator challenge appears, enter the current code for that account.
-4. After signing in, check the selected personal or company space before continuing.
+| Where | How you sign in |
+| --- | --- |
+| **On the web** | A passkey from your device or password manager. If your device can't use one, use a 2FA code |
+| **On your phone** | Face ID or your app passcode unlocks the app |
 
-If a passkey is missing, check the device or password manager where it was saved. Use another method offered by the sign-in screen. Creating a second account does not recover the first one.
+Important actions, such as sending money or showing card details, ask you to confirm it's you again.
 
-<a id="passkey" />
-<a id="remove-passkey" />
-## Manage passkeys
+If you enter a wrong code too many times, wait before you try again. If your access is blocked while you use a VPN, try without it.
 
-Open **Settings → Passkeys** to review your saved credentials. To add a passkey, follow the device prompt and check that the new entry appears. Before removing one, make sure you have another working sign-in method. A security change may require you to confirm your identity again.
+## Manage your security
 
-<a id="authenticator" />
-## Use an authenticator
+Go to **Settings → Security**.
 
-Use the authenticator option shown in your security settings. Keep its setup key private and enter a current code to confirm setup. Repeated incorrect codes can temporarily prevent another attempt; wait for the time shown before retrying.
+| Setting | What you can do |
+| --- | --- |
+| **Passkeys** | Add a passkey or remove one from an old device |
+| **Authenticator app** | Set up 2FA codes, or turn them off to use passkeys only |
+| **Active sessions** | See each signed-in device, sign out other devices and choose when inactive ones are signed out |
+| **Security activity** | See every sign-in and security change |
 
-<a id="recover-access" />
-## Recover access
-
-Use a recovery-code option only when the app offers it for your account. Enter the code in the app, never in a support message. If the flow returns a replacement recovery code, save it securely. If no recovery option works, [contact support](/support).
+<Warning>
+  Keep at least one way to sign in before you remove another.
+</Warning>
 
 <a id="sessions" />
-<a id="mobile-session-control" />
-## Review sessions
+Signing out a device doesn't remove its passkey. Removing a passkey doesn't sign out the device. If you lose a device, do both.
 
-Open the sessions or security area and inspect the device and activity information. Select the session you intend to revoke. Read the action label carefully: ending another session and signing out everywhere have different effects.
+<a id="recover-access" />
+## If you lost your phone or passkey
 
-<a id="change-master-password" />
-<a id="mobile-password-signin" />
-<a id="reset-mobile-login-password" />
-<a id="change-app-pin" />
-<a id="mobile-authenticator-setup" />
-<a id="enable-mobile-biometrics" />
-## Older mobile instructions
+1. Sign in with a 2FA code.
+2. Open **Settings → Security** and add a new passkey.
+3. Remove the old device and sign it out.
 
-The restored password-login, password-reset and SMS-login instructions do not describe the current passwordless account flow and have been removed. A device unlock code or biometric prompt is separate from account sign-in and recovery. Follow your app's own device-security controls.
+If you can't reach your email or phone at all, [contact support](/support). You need to pass identity checks. We can't promise how long they take.
 
-Never send support a one-time code, authenticator setup key, recovery code, private key or wallet recovery phrase.
+If you lost a card too, call [+1 (866) 280-9975](tel:+18662809975) at any time.
 
-For signup and verification, see [Onboarding and security](/onboarding-and-security).
+## Keep your account safe
+
+- Open Buburuza only from the app or [app.buburuza.com](https://app.buburuza.com), not from a link in a message.
+- Be careful if someone rushes you, or asks you to move money, share a code or install software.
+- If a call seems suspicious, hang up. Call us back on [+1 (770) 525-7557](tel:+17705257557).
+- Never share your passkey, app passcode, card PIN, 2FA codes or recovery codes, not even with Buburuza Support.
+
+## If you think someone got in
+
+<Steps>
+  <Step title="Sign out every other device">
+    Open **Settings → Security → Active sessions**.
+  </Step>
+  <Step title="Replace your passkeys">
+    Add a new one and remove the ones you don't recognize.
+  </Step>
+  <Step title="Freeze your cards">
+    Open **Cards**, select each card, choose **Freeze** and confirm. If a card was used, call [+1 (866) 280-9975](tel:+18662809975) at any time.
+  </Step>
+  <Step title="Check your payments and contact support">
+    Look through your transactions, then [contact support](/support) right away.
+  </Step>
+</Steps>
+
+To report a security problem in Buburuza itself, email [security@buburuza.com](mailto:security@buburuza.com).

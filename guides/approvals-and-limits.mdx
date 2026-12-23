@@ -1,0 +1,68 @@
+---
+title: "Approvals and limits"
+description: "Set Multi-sig rules, approve or decline payments and limit what each person can send."
+---
+
+## How an approved payment works
+
+1. One person creates the payment and submits it.
+2. If a Multi-sig rule covers it, the money is held until someone else approves.
+3. Once approved, the payment goes out.
+
+Nobody can approve their own request. If a request is declined, the money is released at once. If nobody answers, the request expires after 14 days and the money is released.
+
+In a personal space, or a company with only one person, there is no approval step by default. The payment goes out when that person sends it.
+
+## Set an approval rule
+
+<Steps>
+  <Step title="Open Multi-sig rules">
+    Go to **Settings → Payments → Multi-sig rules**.
+  </Step>
+  <Step title="Choose what the rule covers">
+    Set the amount and the kinds of payment.
+  </Step>
+  <Step title="Choose who approves">
+    Pick the people and, if it matters, the order.
+  </Step>
+</Steps>
+
+| Space | How approvals work |
+| --- | --- |
+| **Personal** | You can add a trusted co-signer for payments above an amount you choose |
+| **Family** | Rules name the approvers for payments and for crypto transfers. A rule can require all of them |
+| **Business** | Rules can have several steps, with different people for higher amounts |
+
+## Approve or decline
+
+Open the request from the dashboard, **Tasks** or **Payments → Approvals**. Check the recipient, amount and any warning. Then choose **Approve** or **Decline**.
+
+A decline needs a reason, which the sender sees. To try again, the sender creates a new payment.
+
+Approving doesn't mean that the money has arrived. Follow the payment's status.
+
+## If a request is stuck
+
+The request shows who still needs to approve. If that person is away or has left, an admin can add another approver to the rule.
+
+## Protect your rules
+
+| Setting | What it does |
+| --- | --- |
+| **Rule lock** | Making a rule less strict needs another admin. The change starts 24 hours after they confirm |
+| **Dual admin** | Inviting an admin, raising a limit or changing a rule needs a second admin |
+
+<a id="limits" />
+## Set limits
+
+Open **Settings → Payments**.
+
+| Limit | What it covers |
+| --- | --- |
+| **Spending limit** | The total the whole space can spend in a month |
+| **Daily maximum** | What each member can send in a day |
+| **Card limits** | What each card can spend |
+
+A member who reaches their daily maximum can ask for more. An admin reviews the request.
+
+A new limit doesn't release a payment that is already held. Payment providers can have limits of their own.

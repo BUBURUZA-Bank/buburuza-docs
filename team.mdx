@@ -1,56 +1,70 @@
 ---
-title: "Teams and Spaces"
-description: "How company and personal spaces work, how to invite people, and what each role can do."
+title: "Members and roles"
+description: "Invite family or colleagues, choose what each person can do, and change or remove access."
 ---
 
-## Spaces
+Give each person their own login. Never share yours.
 
-A **space** owns a payment account, its wallets, its recipients, and the people allowed to act on it. One person can belong to several company spaces and own one personal space, and move between them without signing out.
-
-| | Company space | Personal space |
-| --- | --- | --- |
-| Belongs to | A registered company | One individual |
-| Verified by | KYB — company and associated persons | KYC — the individual |
-| Can have members | Yes | No — it is yours alone |
-
-Switching space changes what every screen refers to. You always act on the space you are currently in.
-
-Opening a personal space is a single action, and it is idempotent: if you already own one, you are given the one you have rather than a second. Opening it does not move you into it — you switch when you choose to.
-
-## Members and roles
-
-A company space has members, each holding one role.
-
-| Role | What it can do |
-| --- | --- |
-| `OWNER` | Everything, including managing members and the company profile |
-| `ADMIN` | Day-to-day operation of the space, including money movement |
-| `VIEWER` | Read-only — can see the account, balances, and history, and move nothing |
-
-A member is either `ACTIVE` or `REMOVED`. Removing someone ends their access to the space; it does not touch their Buburuza account or the other spaces they belong to.
-
-## Invitations
-
-Bringing someone in is a two-sided flow, so nobody is added to a space without acting themselves.
+## Invite someone
 
 <Steps>
-  <Step title="Invite">
-    An owner invites a person by email and picks the role they will hold.
+  <Step title="Open your members">
+    In a business space, go to **Settings → Team**. In a family space, go to **Settings → Members**.
   </Step>
-  <Step title="Accept">
-    The invited person signs in — or signs up, if they are new — and accepts. They then appear as a member.
+  <Step title="Choose Invite">
+    Enter the person's legal name as on their ID, their email and a role. You can add a first card or skip it.
   </Step>
-  <Step title="Revoke, if needed">
-    An unaccepted invitation can be revoked at any time. A member who has already joined is removed instead.
+  <Step title="Review and confirm">
+    The person gets an email and accepts the invitation.
   </Step>
 </Steps>
 
-Someone who no longer wants access can also leave a space themselves.
+An invitation expires after 7 days. Resend or revoke it from **Pending invitations**. If the email doesn't arrive, ask the person to check their spam folder.
 
-## Referral code
+Your plan sets how many members you can have. The Plans page shows the number. People who only have a card aren't counted as members.
 
-Each space has a referral code you can share. It is available from your profile.
+<a id="roles" />
+## Roles in a business space
 
-## Managing all of this
+| Role | What it can do |
+| --- | --- |
+| **Owner** | Everything, including closing the space and changing the plan |
+| **Admin** | Everything except closing the space or changing the plan |
+| **Bookkeeper** | See and export everything, but not move money |
+| **Employee** | Use their cards, add receipts and create payments for approval |
 
-Spaces, invitations, and members are managed from the dashboard.
+To build your own role, open **Settings → Team → Roles** and choose **Create role**. Each permission is separate. For example, seeing transactions doesn't include seeing card details.
+
+## Roles in a family space
+
+| Role | What it can do |
+| --- | --- |
+| **Admin** | Manage the space, its money and its approval rules |
+| **Approver** | See money in and out and approve payments, but not spend or send |
+
+An approver can be a spouse, a family lawyer or a trustee. To give someone only a card, see [Cards for family and employees](/guides/cards-for-others).
+
+## Change or remove access
+
+Open the person in **Settings → Team** or **Settings → Members**.
+
+- To change what they can do, choose **Change role**.
+- To end their access, remove them. Then cancel or remove their cards.
+- Before you remove an approver, check that your [approval rules](/guides/approvals-and-limits) still have enough people.
+
+Before an owner leaves, transfer the ownership. The new owner must be verified.
+
+## Work with your accountant
+
+Invite your accountant as a **Bookkeeper**, or choose **Accounting → Invite your accountant**. They can export records but can't move money.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Approvals and limits" icon="circle-check" href="/guides/approvals-and-limits">
+    Decide which payments need a second person.
+  </Card>
+  <Card title="Budgets and expenses" icon="receipt" href="/guides/budgets-and-expenses">
+    Set budgets, collect receipts and pay people back.
+  </Card>
+</CardGroup>

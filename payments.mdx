@@ -1,105 +1,103 @@
 ---
-title: "Money Movement"
-description: "Rails and their standing, funding an account, pricing a payment, sending transfers and payouts, and reading the transaction list."
+title: "Send a payment"
+description: "Pay by bank transfer, read the review screen, and follow or cancel a payment."
 ---
 
-Money movement has three parts: getting money in, sending it out, and knowing what it cost. Pricing comes first in every outbound flow — you never submit a payment without a quote in hand.
+This page covers bank payments. For crypto, see [Send stablecoins or crypto](/guides/send-crypto).
 
-## Rails and their standing
+## Send
 
-A **rail** is a route money travels. Two are offered today:
+<Steps>
+  <Step title="Choose the account">
+    Choose **Send** on the dashboard, or **Move money** in the top bar. Pick the account to send from.
+  </Step>
+  <Step title="Choose the recipient">
+    Pick a saved recipient or add a new one. The legal name must match the receiving account.
+  </Step>
+  <Step title="Choose the method">
+    Pick one of the methods offered for that recipient and country.
+  </Step>
+  <Step title="Enter the amount">
+    The cost and other details update as you type.
+  </Step>
+  <Step title="Add the details">
+    Add a reference of up to 140 characters. You can also add a receipt email, attachments and an internal note that only your space sees.
+  </Step>
+  <Step title="Review and confirm">
+    Read the review screen. Confirm with your passkey, or with Face ID on your phone.
+  </Step>
+</Steps>
 
-| Rail | Typical use |
+<a id="methods" />
+## Choose a method
+
+| Method | When to use it |
 | --- | --- |
-| `ach` | Domestic US bank transfers |
-| `wire` | High-value and international bank transfers |
+| **ACH** | U.S. bank transfers that aren't urgent. Usually costs less than a wire |
+| **Wire** | U.S. bank transfers that need to arrive sooner |
+| **SEPA** | Euro transfers in Europe |
+| **SWIFT** | Transfers to other countries |
+| **Another Buburuza client** | Money that stays inside Buburuza |
 
-Further rails are enabled progressively. Which ones are open to you is shown in the app, and that list — not this page — is the authoritative answer for your space.
+The app shows only the methods you can use. ACH and wire details aren't interchangeable, so check them with the recipient.
 
-A rail being offered does not mean it is open to you. Two separate gates decide that, and the difference matters:
+For a transfer abroad, the fields change with the country. For example, you enter an IBAN in Europe or a sort code in the United Kingdom. Some countries also ask for a purpose.
 
-<AccordionGroup>
-  <Accordion title="The deployment switch" icon="toggle-on">
-    Whether the rail is switched on for the environment you are using at all. A rail that is off is off for everyone.
-  </Accordion>
-  <Accordion title="The provider endorsement" icon="stamp">
-    Whether the payment provider has endorsed your space for that family of rails. Endorsements are issued per family, and a payout over a rail you hold no endorsement for is refused by the provider. A space registered before a rail was switched on holds no endorsement for it and has to ask for one.
-  </Accordion>
-</AccordionGroup>
+<a id="funding" />
+<a id="review" />
+## Read the review screen
 
-Listing your rails returns every rail this environment offers, each with its standing and, where it is closed, the reason. One state deserves attention: when an endorsement has not been read back from the provider yet, the rail is reported as available, because an unread endorsement never refuses a payout — but nothing should promise the rail works until it is confirmed. Where a rail needs documents or approval, you can request it and attach what it asks for.
+The review screen shows:
 
-## Funding
+- the recipient, method and amount
+- what the payment costs, or the credits it uses
+- the exchange rate, if money is converted
+- when the payment is expected to arrive
+- any approval rule that applies
+- payment checks, such as new or changed bank details
 
-Getting money in is a two-step flow, then a wait.
+Read each warning before you confirm. The arrival time is an estimate for that payment. Weekends and bank holidays don't count as business days. On an international transfer, the recipient's bank or a bank in between may take its own fee.
 
-<Steps>
-  <Step title="Choose a funding method">
-    Pick the wallet and the method — a fiat rail, or crypto.
-  </Step>
-  <Step title="Fetch the instructions">
-    For a fiat rail you receive the account details to pay into. For crypto you receive a deposit address together with its chain and asset. Send only the named asset, on the named chain.
-  </Step>
-  <Step title="Send from your side">
-    Initiate the payment at your bank or wallet. Inbound funds land in your transaction list on their own once they clear — there is no deposit to confirm on the platform.
-  </Step>
-</Steps>
+<Warning>
+  If a recipient's bank details change, confirm the change with them through a channel you already trust. Emails that ask you to change bank details are a common scam.
+</Warning>
 
-## Pricing: the fee quote
+## When a payment needs approval
 
-Every outbound payment is priced before it exists.
+If an approval rule covers the payment, the money is held until someone else approves. Once approved, it goes out. Nobody can approve their own request. See [Approvals and limits](/guides/approvals-and-limits).
 
-<Steps>
-  <Step title="Request a preview">
-    Ask for a fee preview for the amount and route you intend. You receive a quote carrying a `fee_quote_id`, the net amount, the fee, and the total that will be debited.
-  </Step>
-  <Step title="Submit against the quote">
-    Create the payment citing that `fee_quote_id`. The price you were shown is the price you are charged.
-  </Step>
-</Steps>
+## Cancel a payment
 
-Three properties of a quote are worth committing to memory:
+You can cancel a payment that is scheduled or waiting for approval. Open it and choose **Cancel**.
 
-- **Fee on top.** The recipient receives exactly the amount you entered. Your wallet is debited that amount **plus** the fee. Net and fee always sum to the total debited.
-- **Single use.** A quote is consumed by one payment. A second payment needs a second quote.
-- **Ten minutes.** A quote expires ten minutes after it is issued. Submitting against a lapsed quote is refused, and the fix is to price again.
+Once a payment has left, you can't stop it from the app. If you think it went to the wrong account, [contact support](/support) right away. We can try to recall a bank transfer, but we can't promise that the money comes back.
 
-<Note>
-  The fee is set per payment from the destination and the risk of the route, so it is not a single published percentage. The preview is the authoritative price for your payment, and it is the number to show your own users.
-</Note>
+## Sending abroad from a personal space in the U.S.
 
-## Transfers
+Before you confirm, the app shows a disclosure with the amount, the total, the conversion and what the recipient is expected to receive.
 
-A transfer moves money between wallets. Price it, submit it against the quote, then follow its status in the transaction list.
+- You can cancel within 30 minutes for a full refund, unless the money was already picked up or deposited. Choose **Cancel transfer** on the receipt.
+- You can report an error within 180 days of the date the money was due to be available.
 
-## Payouts
+## After you send
 
-A payout sends money to someone outside the platform.
+- Open the payment to see its status and reference.
+- Choose **Share** to send a receipt or a tracking link. You can see what the recipient will see before you share it.
+- If the app closes while you confirm, check **Transactions** before you send again. This way you don't pay twice.
 
-<Steps>
-  <Step title="Create a recipient">
-    Record who is being paid, once. Recipients are reusable, and you can update or delete them later.
-  </Step>
-  <Step title="Price the payout">
-    Request a withdrawal fee preview for the amount and rail.
-  </Step>
-  <Step title="Send and track">
-    Submit against the quote and follow the payout in your transaction list.
-  </Step>
-</Steps>
+## Related
 
-### Recipients and beneficiaries
-
-These are two layers of the same idea, and the split matters when something needs repairing:
-
-- A **recipient** is your record of a payee — the one you create, edit, and reuse.
-- A **beneficiary** is the link between that record and the provider's own account reference. When a provider changes a reference, the beneficiary can be unlinked and relinked without you rebuilding the recipient.
-
-## Transactions
-
-Every money event lands in one list: funding, transfers, payouts, and fees alike. Each carries a **kind** and a **status**, and you can filter by account, wallet, kind, or status. A payment and its fee are separate entries, so the ledger reconciles against your own books without inference.
-
-## Rates
-
-Current exchange rates are shown in the app, so you can see what a conversion will produce before you commit to it.
-
+<CardGroup cols={2}>
+  <Card title="Recipients" icon="address-book" href="/guides/recipients">
+    Save, update or ask for payment details.
+  </Card>
+  <Card title="Scheduled and group payments" icon="calendar" href="/guides/scheduled-payments">
+    Pay later, on a schedule or to several people.
+  </Card>
+  <Card title="Payment statuses" icon="list-check" href="/guides/transactions">
+    See what each status means.
+  </Card>
+  <Card title="Payment problems" icon="circle-question" href="/guides/payment-problems">
+    What to do when a payment is held, fails or comes back.
+  </Card>
+</CardGroup>

@@ -10,8 +10,8 @@
   "navbar": {
     "primary": {
       "type": "button",
-      "href": "/quickstart",
-      "label": "Get started"
+      "href": "https://auth.buburuza.com/",
+      "label": "Get Started"
     },
     "links": [
       {
@@ -19,8 +19,8 @@
         "label": "Support"
       },
       {
-        "href": "https://github.com/BUBURUZA-Bank",
-        "label": "GitHub"
+        "href": "https://www.buburuza.com",
+        "label": "Website"
       }
     ]
   },
@@ -34,14 +34,15 @@
             "group": "Overview",
             "pages": [
               "index",
-              "introduction",
-              "quickstart"
+              "introduction"
             ]
           },
           {
             "group": "Account setup",
             "pages": [
-              "onboarding-and-security"
+              "quickstart",
+              "onboarding-and-security",
+              "guides/find-your-way"
             ]
           }
         ]
@@ -50,19 +51,66 @@
         "tab": "Product guides",
         "groups": [
           {
-            "group": "Use your account",
+            "group": "Overview",
             "pages": [
-              "guides/index",
-              "guides/account-access",
-              "accounts-wallets",
-              "payments",
-              "team"
+              "guides/index"
             ]
           },
           {
-            "group": "Help and settings",
+            "group": "Accounts",
             "pages": [
+              "accounts-wallets",
+              "guides/account-details",
+              "guides/move-between-accounts",
+              "guides/crypto-features"
+            ]
+          },
+          {
+            "group": "Payments",
+            "pages": [
+              "guides/receive-money",
+              "payments",
+              "guides/send-crypto",
+              "guides/recipients",
+              "guides/scheduled-payments",
+              "guides/invoice-payments",
+              "guides/transactions",
+              "guides/payment-problems"
+            ]
+          },
+          {
+            "group": "Cards",
+            "pages": [
+              "guides/cards-and-controls",
+              "guides/card-balance",
+              "guides/card-help",
+              "guides/cards-for-others"
+            ]
+          },
+          {
+            "group": "Family and team",
+            "pages": [
+              "team",
+              "guides/approvals-and-limits",
+              "guides/budgets-and-expenses"
+            ]
+          },
+          {
+            "group": "Plan and documents",
+            "pages": [
+              "guides/plans-and-billing",
+              "guides/documents"
+            ]
+          },
+          {
+            "group": "Settings and services",
+            "pages": [
+              "guides/account-access",
               "guides/settings-and-support",
+              "guides/chats-and-assistance",
+              "guides/services",
+              "guides/rewards-and-referrals",
+              "guides/close-your-account",
               "support"
             ]
           }
@@ -88,7 +136,7 @@
       }
     ]
   },
-  "description": "Account setup, payments, security and support for Buburuza.",
+  "description": "Guides to accounts, payments, cards, teams, security and support in Buburuza.",
   "appearance": {
     "default": "light",
     "strict": false
@@ -109,5 +157,47 @@
   },
   "styling": {
     "eyebrows": "section"
-  }
+  },
+  "redirects": [
+    {
+      "source": "/guides/accounts-and-balances",
+      "destination": "/accounts-wallets"
+    },
+    {
+      "source": "/guides/mobile-payment-tools",
+      "destination": "/payments"
+    },
+    {
+      "source": "/guides/airport-services",
+      "destination": "/guides/services"
+    },
+    {
+      "source": "/guides/send-bank-payments",
+      "destination": "/payments"
+    },
+    {
+      "source": "/guides/crypto-loans",
+      "destination": "/guides/crypto-features"
+    },
+    {
+      "source": "/guides/personal-account-setup",
+      "destination": "/quickstart"
+    },
+    {
+      "source": "/guides/getting-started",
+      "destination": "/quickstart"
+    },
+    {
+      "source": "/guides/asset-previews",
+      "destination": "/guides/crypto-features"
+    },
+    {
+      "source": "/guides/esim",
+      "destination": "/guides/services"
+    },
+    {
+      "source": "/guides/wallet-backup-and-recovery",
+      "destination": "/guides/account-access"
+    }
+  ]
 }

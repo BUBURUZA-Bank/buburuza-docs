@@ -1,90 +1,78 @@
 ---
-title: "Introduction"
-description: "What Buburuza is, who it serves, where it operates, and how a payment account comes to life."
+title: "What Buburuza is"
+description: "How spaces work, what you can do in the app and where Buburuza is available."
 ---
 
-Buburuza is a payments platform for companies and individuals. You verify once, and the platform gives you an account that holds balances, receives funds over payment rails, and sends money out to recipients you name.
+Buburuza puts personal, family and business money in one app. One login gives you a space for each, with its own accounts, cards, people and rules.
 
-<Note>
-  Buburuza is a financial technology company, **not a bank**. It does not take deposits and does not offer deposit insurance. Regulated money movement is performed by licensed partners who act as the money transmitter of record. See [Legal and regulatory](/legal).
-</Note>
+You can use Buburuza in the app on your phone or at [app.buburuza.com](https://app.buburuza.com) on a computer. The same login works on both, and both show the same accounts.
 
-## Two kinds of space
+## Spaces
 
-Everything in Buburuza happens inside a **space**. A space owns the payment account, the wallets, the recipients, and the people who can act on it.
+A **space** keeps its money, plan, people, cards and settings apart from your other spaces.
 
-| Space | Who it is for | Verification |
-| --- | --- | --- |
-| **Company space** | A registered company and the people who work in it | KYB — the company and its associated persons |
-| **Personal space** | One individual, acting for themselves | KYC — the individual |
+| Space | Who it is for |
+| --- | --- |
+| **Personal** | Just you |
+| **Family** | A household, with members who help manage money and people who get cards |
+| **Business** | One company and its team |
 
-You can belong to several company spaces and own one personal space, and switch between them without signing out. The money surface is the same in both: same wallets, same rails, same fee model. What differs is who is verified and which documents are asked for.
+You can have one personal space and one family space. You can add more companies at any time from the space switcher.
 
-## Where Buburuza operates
+There are no joint accounts. To share money with a partner, open a family space and add them as a member.
 
-Onboarding serves two countries, for both kinds of space:
+## What you can do
 
-| | Company registration | Individual residence |
-| --- | --- | --- |
-| **United States** | Served | Served |
-| **Canada** | Served | Served |
-| Everywhere else | Not onboarded | Not onboarded |
+| Area | What it covers |
+| --- | --- |
+| [Accounts](/accounts-wallets) | Hold money in a fiat account and a stablecoin account |
+| [Payments](/payments) | Send and receive bank transfers and stablecoins, and set up recurring payments |
+| [Invoices](/guides/invoice-payments) | Send invoices and payment links from a business space |
+| [Cards](/guides/cards-and-controls) | Issue cards for yourself, your family or your team, where available |
+| [Approvals](/guides/approvals-and-limits) | Decide which payments need a second person |
+| [Documents](/guides/documents) | Get statements, letters and tax forms |
+| [Crypto services](/guides/crypto-features) | Hold and move crypto, where available |
+| [Services](/guides/services) | Buy travel data and lounge passes, and check exchange rates |
 
-A company registered elsewhere, or a person resident elsewhere, cannot complete verification: there is no verification profile to run for that country, so onboarding stops rather than starting something that could never finish.
+## Where Buburuza is available
 
-## How it works
+For individuals and sole traders, [eligibility](https://www.buburuza.com/legal/restricted-jurisdictions) starts with verified usual residence. For companies, it starts with where the business was formed. Traveling doesn't change it.
 
-<Steps>
-  <Step title="Sign up">
-    Create an account with an email address. There is no password: you confirm a one-time code, then enroll a passkey, with a TOTP authenticator as the fallback. You are given recovery codes at the end.
-  </Step>
-  <Step title="Verify">
-    Open a company space and complete KYB, or open your personal space and complete KYC. Verification runs in a hosted flow operated by Sumsub, a licensed identity provider.
-  </Step>
-  <Step title="Get a payment account">
-    When verification passes, the payment account for that space is provisioned automatically, and its first fiat and stablecoin wallets are created. Depending on the provider, you may be asked to accept hosted terms before money movement opens.
-  </Step>
-  <Step title="Move money">
-    Fund the account over an open rail, then send transfers and payouts. Every send is priced first: you get a quote, you see the fee, and you confirm against that quote.
-  </Step>
-</Steps>
+Some products depend on your country:
 
-## What the platform holds
+- **Cards** are issued to residents of [supported countries](https://www.buburuza.com/legal/restricted-jurisdictions#card-eligibility). A card issued in a supported country works abroad where Visa is accepted, except in countries under U.S. sanctions.
+- **Stablecoins:** in the U.S. and Canada, you can use USDC only.
+- **Crypto Custody, Earn, Crypto Loans and OTC** can be viewed but not used by residents of the U.S. and Canada.
 
-Wallets come in two kinds.
+The app shows what is available for your country and space.
 
-- A **fiat wallet** holds a balance in a supported currency and receives funds over payment rails.
-- A **stablecoin wallet** holds third-party stablecoins and receives them at a deposit address.
+## Common questions
 
-<Warning>
-  Buburuza does **not** issue a stablecoin. Stablecoin wallets hold assets issued by other parties — USDC is the default. Any ticker you see in the app is the issuer's, not Buburuza's.
-</Warning>
+<AccordionGroup>
+  <Accordion title="Can I look around before I open an account?">
+    Yes. Choose **I just want to browse** on the welcome screen. You see the app with sample data.
+  </Accordion>
+  <Accordion title="Is Buburuza a bank?">
+    No. Buburuza is a financial technology company, not a bank. The agreements in your app show which company serves you. For details, see [Legal and regulatory](/legal).
+  </Accordion>
+  <Accordion title="Can someone under 18 use Buburuza?">
+    Accounts are for adults. Someone aged 16 or 17 can get a card in a parent's family space, where cards are available.
+  </Accordion>
+  <Accordion title="Can a sole trader or a charity open an account?">
+    Yes, if eligible. Choose a business space and select your legal form. If the money is personal, open a personal space instead.
+  </Accordion>
+  <Accordion title="Can a licensed financial company offer Buburuza to its own clients?">
+    Licensed financial companies can apply from a business space. Search for **Become B2B2B** in the app, complete the application and follow its status there.
+  </Accordion>
+</AccordionGroup>
 
-## What Buburuza does not offer
-
-The platform is deliberately narrow. None of the following exists today, and each would carry its own licensing conditions before it could:
-
-- Cards of any kind
-- Interest or yield on balances
-- Lending, credit lines, or overdrafts
-- Investment products, investment advice, or portfolio management
-- Insurance
-
-## Who it is for
-
-- **Companies** that need a verified account to hold balances and pay suppliers, contractors, and partners across borders.
-- **Individuals** in the US or Canada who want the same account for their own payments.
-
-## Where to go next
+## Next
 
 <CardGroup cols={2}>
-  <Card title="Quickstart" icon="bolt" href="/quickstart">
-    The shortest path from signup to a first payment.
+  <Card title="Open your account" icon="bolt" href="/quickstart">
+    Create your login and choose a space.
   </Card>
-  <Card title="Onboarding and security" icon="user-check" href="/onboarding-and-security">
-    Signup, both verification paths, and how sign-in works.
-  </Card>
-  <Card title="Money movement" icon="arrow-right-arrow-left" href="/payments">
-    Rails, funding, transfers, payouts, and the fee model.
+  <Card title="Find your way around" icon="compass" href="/guides/find-your-way">
+    See where everything is on the web and on your phone.
   </Card>
 </CardGroup>
