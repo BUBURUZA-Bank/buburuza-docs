@@ -14,8 +14,8 @@ Buburuza is **passwordless by design**. There is no password to choose, reuse, o
   <Step title="Primary credential">
     Enroll a **passkey** (WebAuthn). Passkeys are bound to the site and cannot be phished or replayed. If your device does not support them, enroll a **TOTP authenticator** as the fallback credential.
   </Step>
-  <Step title="Recovery codes">
-    You are issued single-use **recovery codes**. They are shown once. They are the only route back into the account if you lose every enrolled credential.
+  <Step title="Recovery code">
+    The app shows your **recovery code** once. You need it to get back in if you lose your passkey and your authenticator app. Save it before you continue.
   </Step>
 </Steps>
 
@@ -64,20 +64,19 @@ Verification is what turns an account into one that can hold and move money. Whi
 | --- | --- |
 | **Passkey** | Everyday sign-in. One touch, no codes to type |
 | **Email one-time code** | On a new device, or when a passkey is not available |
-| **TOTP** | As the enrolled fallback credential, or as an optional extra step you can switch on |
-| **Recovery code** | Last resort, when every other credential is gone. Each code works once |
+| **Authenticator app** | When a passkey is not available, or as an extra step you can switch on |
+| **Recovery code** | When you have lost your other sign-in methods. It works once, then the app gives you a new one |
 
 You can review the sign-in methods on your account at any time and add or remove passkeys as you change devices.
 
 ## Sessions and devices
 
 - Every sign-in creates a **session** you can see and revoke — one at a time or all at once.
-- Access tokens are short-lived and refresh quietly while you are using the app.
 - Revoking everywhere ends every active session immediately, including the one you are using.
 
-## Step-up
+## Confirming sensitive actions
 
-Some actions ask you to re-confirm your identity even though you are already signed in — changing security settings, for example. This is a **step-up challenge**: you satisfy it with the credential you already have, and it applies to that action only.
+Some actions ask you to re-confirm your identity even though you are already signed in — changing security settings, for example. Use a sign-in method you already have. The confirmation applies to that action only.
 
 ## What is not offered
 

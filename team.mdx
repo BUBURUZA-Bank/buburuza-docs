@@ -5,52 +5,52 @@ description: "How company and personal spaces work, how to invite people, and wh
 
 ## Spaces
 
-A **space** owns a payment account, its wallets, its recipients, and the people allowed to act on it. One person can belong to several company spaces and own one personal space, and move between them without signing out.
+A **space** has its own payment account, wallets, recipients and people. You can belong to several company spaces, have one personal space, and switch between them without signing out.
 
 | | Company space | Personal space |
 | --- | --- | --- |
 | Belongs to | A registered company | One individual |
-| Verified by | KYB — company and associated persons | KYC — the individual |
-| Can have members | Yes | No — it is yours alone |
+| Verification | The company and the people behind it (KYB) | The individual (KYC) |
+| Who you can invite | Team members | Family and friends |
 
-Switching space changes what every screen refers to. You always act on the space you are currently in.
+Everything you see and do applies to the space you are in. Check the space name before you send a payment.
 
-Opening a personal space is a single action, and it is idempotent: if you already own one, you are given the one you have rather than a second. Opening it does not move you into it — you switch when you choose to.
+You can have one personal space. Opening it does not change your company spaces.
 
-## Members and roles
+## Roles in a company space
 
-A company space has members, each holding one role.
+Each member has a role.
 
 | Role | What it can do |
 | --- | --- |
-| `OWNER` | Everything, including managing members and the company profile |
-| `ADMIN` | Day-to-day operation of the space, including money movement |
-| `VIEWER` | Read-only — can see the account, balances, and history, and move nothing |
+| **Owner** | Full access, including the company's details and members |
+| **Admin** | Send money, manage recipients and invite members |
+| **Viewer** | See balances and transactions, but not move money |
 
-A member is either `ACTIVE` or `REMOVED`. Removing someone ends their access to the space; it does not touch their Buburuza account or the other spaces they belong to.
+## Access to a personal space
 
-## Invitations
+You can share your personal space once your identity is verified. Choose the access each person gets.
 
-Bringing someone in is a two-sided flow, so nobody is added to a space without acting themselves.
+| Access | What it allows |
+| --- | --- |
+| **Can send money** | Send money from your wallet, add recipients and invite others |
+| **Can view** | See the balance and transactions, but not move money |
+
+## Invite someone
 
 <Steps>
-  <Step title="Invite">
-    An owner invites a person by email and picks the role they will hold.
+  <Step title="Send the invitation">
+    Enter the person's email address and choose their role. Owners and admins can invite people.
   </Step>
-  <Step title="Accept">
-    The invited person signs in — or signs up, if they are new — and accepts. They then appear as a member.
-  </Step>
-  <Step title="Revoke, if needed">
-    An unaccepted invitation can be revoked at any time. A member who has already joined is removed instead.
+  <Step title="They accept">
+    The person opens the link in the email, signs in or signs up, and accepts. They then appear in your list of members.
   </Step>
 </Steps>
 
-Someone who no longer wants access can also leave a space themselves.
+An invitation expires after seven days. You can revoke it at any time before it is accepted.
 
-## Referral code
+## Remove someone or leave
 
-Each space has a referral code you can share. It is available from your profile.
+Removing someone ends their access to that space. It does not close their Buburuza account or affect their other spaces.
 
-## Managing all of this
-
-Spaces, invitations, and members are managed from the dashboard.
+You can also leave a space you were invited to. To come back, you need a new invitation.

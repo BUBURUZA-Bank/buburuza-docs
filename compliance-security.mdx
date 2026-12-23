@@ -49,20 +49,19 @@ Reporting decisions are made by qualified compliance staff. Automated systems de
 
 | Control | How it works |
 | --- | --- |
-| Passkeys | WebAuthn credentials, bound to the site and resistant to phishing and replay |
-| TOTP | Enrolled as a fallback credential, or switched on as an extra step |
-| Recovery codes | Single-use, issued once at signup |
-| Sessions | Listed and revocable individually or all at once; access tokens are short-lived |
-| Step-up | Sensitive actions re-confirm your identity even within a live session |
-| Verification gate | Money movement stays closed until verification passes |
+| Passkeys | Work only on the genuine Buburuza site, which helps protect you from phishing |
+| Authenticator app | Use it when a passkey is not available, or switch it on as an extra step |
+| Recovery code | Shown once when you sign up. It works once, then the app gives you a new one |
+| Sessions | See where you are signed in, and sign out of one session or all of them |
+| Extra confirmation | Sensitive actions ask you to confirm your identity again |
+| Verification | You can move money only after verification is complete |
 
-## What the platform will not expose
+## What we do not share
 
-Some things are deliberately absent from every response, and their absence is a feature:
+We cannot share:
 
-- Raw provider payloads and verification internals
-- Provider identifiers and internal screening records
-- Any indication of whether a regulatory report exists
+- How our checks work or their internal results
+- Whether a regulatory report exists
 
 Data is scoped to the space you are acting in, and every request is authorised against it.
 

@@ -5,24 +5,18 @@ description: "The payment account a verified space receives, the wallets it hold
 
 ## The payment account
 
-Each verified space — company or personal — has exactly one **payment account**. It is provisioned automatically when verification passes; there is nothing to request. The account is the umbrella for everything money-related in that space: its wallets, its balances, and the documents that describe it.
+Each verified space, company or personal, has one **payment account**. It holds the wallets, balances and account documents for that space.
 
-| Property | What it tells you |
-| --- | --- |
-| `status` | Where provisioning has got to. Money movement opens only once the account is active |
-| `money_movement_enabled` | Whether funding, transfers, and payouts are permitted right now |
-| `legal_entity` | The verified company or individual the account belongs to |
-
-An account can be active while a particular rail is still closed. Account status answers "can this space move money at all"; rail standing answers "over which route" — see [Money movement](/payments).
+You can move money once the app shows that the account is active. A payment method can still be closed after that, because methods are approved separately. See [Money movement](/payments).
 
 ## Wallets
 
 An account holds wallets of two kinds.
 
-| Kind | Receives over | Holds |
+| Wallet | How you add money | What it holds |
 | --- | --- | --- |
-| `fiat` | Payment rails, using per-rail deposit instructions | A balance in a supported currency |
-| `stablecoin` | A deposit address, on a named chain | Third-party stablecoins |
+| **Fiat** | By bank transfer, using the details shown in the app | A balance in a supported currency |
+| **Stablecoin** | To a deposit address, on the network shown in the app | Stablecoins issued by other companies |
 
 A first fiat wallet and a first stablecoin wallet are created when the account activates. You can add more wallets to the same account as you need them.
 
@@ -32,22 +26,22 @@ A first fiat wallet and a first stablecoin wallet are created when the account a
 
 ## Balances
 
-Every balance is reported as a **decimal string**, not a floating-point number, so no value is lost on the way to your code. Each wallet reports three components:
+Each wallet can show three amounts:
 
-| Component | Meaning |
+| Balance | Meaning |
 | --- | --- |
-| `available` | What you can spend right now |
-| `pending` | Money in flight — deposits that have not settled yet |
-| `hold` | Amounts reserved against operations already under way |
+| **Available** | What you can spend now |
+| **Pending** | Money on its way in that has not cleared yet |
+| **On hold** | Money set aside for something already in progress |
 
-`available` is the only figure a payment is priced and authorised against. A balance you can see in `pending` cannot be spent until it settles.
+You can only spend your available balance. Pending money becomes available once it clears.
 
 ## Statements and letters
 
 Two documents are produced per account:
 
 - an **account statement** for a period you choose,
-- a **bank letter** confirming the account's details, for counterparties who ask for one before paying you.
+- an **account confirmation letter**, for anyone who asks for proof of the account before paying you.
 
 ## What gates an account
 
