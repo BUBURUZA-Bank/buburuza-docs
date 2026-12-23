@@ -1,116 +1,82 @@
 ---
-title: "Draft reference: Manage crypto and explore available services"
-description: "Restored draft reference. This page is not current product guidance."
+title: "Crypto Custody and crypto services"
+description: "How Crypto Custody, Earn, Crypto Loans and the OTC desk work, and who can use them."
 sidebarTitle: "Crypto services"
 ---
 
 <Warning>
-This restored draft has not been verified for a current app version. Do not use it as instructions for an available feature. For current help, use the [product guides](/guides/index).
-
-Availability depends on your country. Crypto Custody, Earn and Crypto Loans are unavailable to U.S. and Canadian clients. See [Legal and Regulatory](/legal) for the applicable terms.
+  Residents of the U.S. and Canada can view Crypto Custody, Earn, Crypto Loans and OTC but can't use them. Elsewhere, availability depends on your country, your verification and the terms that apply. The app shows what is available in your space.
 </Warning>
 
+Your [stablecoin account](/accounts-wallets#stablecoin-account) is separate from Crypto Custody.
 
-## In this guide
+<a id="custody" />
+## Crypto Custody
 
-- [How wallet access works](#manage-crypto-wallet)
-- [Open a token’s information screen](#token-details)
-- [Review a crypto purchase](#buy-crypto)
-- [Transfer to staking or withdraw from staking](#staking)
-- [Review and confirm a crypto swap](#swap-crypto)
+In Crypto Custody, Buburuza holds the wallets for you. You never get or need private keys or a seed phrase. To hold crypto yourself, send it to your own wallet.
 
-<a id="manage-crypto-wallet" style={{ display: "block", scrollMarginTop: "9rem", borderBottom: "none" }} />
+| To do this | Go to |
+| --- | --- |
+| Buy crypto | **Crypto Custody → Buy** |
+| Exchange one asset for another | **Crypto Custody → Swap** |
+| Receive crypto | **Crypto Custody → Receive** |
+| Send crypto to a wallet | **Crypto Custody → Send** |
+| Move crypto to another of your spaces or another client | **Crypto Custody → Transfer** |
+| Get a statement or a list of what you hold | **Crypto Custody → Documents** |
 
-## How wallet access works
+The app lists the assets and networks you can use. There is no separate Sell button. Use **Swap**, or send the asset to the place where you want to sell it.
 
-All in-app wallets are custodial. You do not receive a private key or seed phrase. For sign-in help, use the [account recovery options](/guides/account-access#recover-access). For details about custody, see [Legal Information](https://www.buburuza.com/legal/legal-information).
+Before you send, read [Send stablecoins or crypto](/guides/send-crypto). A transfer to the wrong address or network can't be reversed.
 
-<a id="token-details" style={{ display: "block", scrollMarginTop: "9rem", borderBottom: "none" }} />
+### Why an asset isn't available
 
-## Open a token’s information screen
+Next to each asset, the app shows amounts that are in Earn, held for approval or used as loan collateral. The value of crypto changes with the market. Prices are indicative until you get a quote.
 
-_Draft reference: Mobile_
+### If you move to another country
 
-A token page combines its quoted price, your network-specific balance and recent activity, with shortcuts into crypto actions.
+If you move to the U.S. or Canada, you can no longer use Crypto Custody. [Contact support](/support) about the assets you hold there.
 
-1. Open Crypto Home, check the selected wallet and open the intended token/network entry.
-2. Read the token name, quoted price, currency pair, and change indicator.
-3. Choose 1D, 1W, 1M, 6M or 1Y to inspect the corresponding chart period.
-4. In My balance, check the quantity, fiat equivalent and network.
-5. Open Latest Transactions to inspect activity for the token, including signed amounts and categories.
-6. Choose Send, Receive, Swap or Buy to begin that separate task. Review the destination flow before confirming a transaction.
+<a id="earn" />
+## Earn
 
-**Troubleshooting and important distinctions**
+**Earn** is a separate service. You choose to commit supported assets to it under its own terms. Fiat balances can't be used.
 
-- The same token symbol can exist on multiple networks; check the network in My balance.
-- Price, price movement, balance and transaction amounts describe different things.
-- The chart is not proof of an executable quote or a future price. Review the actual transaction quote and fees in the next flow.
+1. Open **Income → Earn**.
+2. Read the current terms, including whether the asset is flexible or locked.
+3. Choose the amount and confirm. Approval rules can apply.
 
-<a id="buy-crypto" style={{ display: "block", scrollMarginTop: "9rem", borderBottom: "none" }} />
+Rewards aren't guaranteed, and rates can change. The app shows the current terms, what has accrued and past payouts. Money in Earn isn't part of your available balance. Some staked assets return only after a waiting period set by their network.
 
-## Review a crypto purchase
+<a id="loans" />
+## Crypto Loans
 
-_Draft reference: Mobile_
+With a **Crypto Loan**, you borrow against crypto that you pledge as collateral.
 
-The mobile Buy flow offers Buburuza funding sources and external payment methods. Review the asset amount, funding source and fees before authorizing the purchase.
+1. Open **Crypto Loans** and choose what to borrow and what to pledge.
+2. Check the rate, the terms and the loan-to-value ratio (LTV).
+3. Confirm. Company approval rules can apply.
 
-1. Open the token page and choose Buy. The Receive → Crypto → Buy route also leads to purchase funding.
-2. In Choose method, select an offered Buburuza account/card or external method. Select many is available for choosing multiple internal sources; check the combined balance.
-3. For an external card, select a saved masked card or New card. Enter Card number, Expiration date and CVV, choose whether to save it for future topups, and continue when enabled.
-4. Enter the amount with the keypad. Use the unit switch to review a fiat-denominated amount and its token equivalent, or a token amount and its fiat equivalent. Check the funding method after changing it.
-5. On Review, inspect Buy with, token Amount, Pay fee with, You pay and displayed fees. External routes also show Total.
-6. Review the quote before continuing. Follow the instructions for the funding method shown in the app.
-7. Check In Progress or Success for the existing purchase. In Progress says crypto is being sent to your account; use Track or Check details. Success also offers Attach, Receipt, a private Note and Copy link.
+The LTV compares what you owe with the value of your collateral. If the collateral falls in value, the LTV goes up.
 
-**Troubleshooting and important distinctions**
+<Warning>
+  You can lose collateral. If the LTV rises too far, you get a margin call. You then need to add collateral or repay part of the loan. If the LTV reaches the liquidation level shown in the app, collateral is sold to cover the loan.
+</Warning>
 
-- Zero amounts leave Continue disabled. Check the entered amount and its unit.
-- Only use a funding method that is enabled for your account.
-- If the funding source or quote differs from what you intended, go back before authorizing.
-- If the purchase remains In Progress, inspect that purchase before making another.
+You can add collateral or repay from the loan page. Collateral stays locked until then.
 
-<a id="staking" style={{ display: "block", scrollMarginTop: "9rem", borderBottom: "none" }} />
+<a id="otc" />
+## OTC desk
 
-## Transfer to staking or withdraw from staking
+The OTC desk is for large trades. The app shows the minimum. For smaller trades, use Crypto Custody.
 
-_Draft reference: Mobile_
+1. Open **OTC** and choose **Request a quote**.
+2. Complete any approval your space needs.
+3. Fund the trade as shown.
+4. Check the quote and accept it before it expires.
+5. Follow the settlement and download the trade confirmation.
 
-The Buburuza home view separates the balance available for staking from the amount already staked. Transfer and withdrawal have separate amount-entry and confirmation flows.
+If a quote expires, ask for a new one.
 
-1. Open Home and choose Buburuza. Check Available for staking and the Staked tokens section.
-2. To add funds, choose Transfer to staking or Add. Check Available balance, enter the token amount or choose 25%, 50%, 75% or Max, and inspect the fiat equivalent.
-3. Use the Transfer slider once the amount is entered and correct. Check Transferred to staking, its timestamp and amount, then choose Close.
-4. To remove funds from staking, choose Withdraw. Check the displayed withdrawable amount, enter the amount or choose a percentage/Max, and inspect the equivalent.
-5. Use the Withdraw slider when the amount is correct. Check Withdrawn from staking, its timestamp and amount, then choose Close.
-6. Return to the Buburuza overview to inspect the available and staked balances.
-
-**Troubleshooting and important distinctions**
-
-- The Transfer and Withdraw sliders are inactive in the shown empty-amount states.
-- Available for staking and withdrawable amounts are different fields; check the one that applies to your action.
-- Read the applicable staking terms for rewards, fees and availability. The amount controls and success records do not establish a guaranteed yield or an unbonding policy.
-
-<a id="swap-crypto" style={{ display: "block", scrollMarginTop: "9rem", borderBottom: "none" }} />
-
-## Review and confirm a crypto swap
-
-_Draft reference: Mobile_
-
-The swap flow lets you choose source and destination assets and networks, enter an amount, and review the quote and fees before confirmation.
-
-1. Open Swap and check the source asset and network and the destination asset and network.
-2. Enter the source amount or choose 25%, 50%, or Max. Check the direction; use the reverse-direction control if you intend to swap the opposite way.
-3. Review the expected destination amount, displayed exchange rate, and Network fee, then choose Next.
-4. On review, check both amounts, both assets and networks, Network fee, Provider fee, and Minimum Received.
-5. Open View details when you need the additional fee information shown by the interface.
-6. Choose Confirm Swap only when the reviewed terms match your intended swap.
-
-**Troubleshooting and important distinctions**
-
-- Minimum Received is a separate value from the expected quote; review both before confirming.
-- Use Back or close to leave the amount-entry or review screen before confirming. After confirmation, inspect the transaction’s status before taking further action.
-- If you see a pending, failed, expired-quote or insufficient-balance message, follow the explanation shown for that swap. Check the existing transaction before retrying, and ask support if its outcome or a slippage setting is unclear.
-
-## Need help?
-
-If you need help with your account or a task, [contact support](/support) or browse the [Buburuza Help Center](https://help.buburuza.com/hc/en-us).
+<Note>
+  Nothing here is investment, legal or tax advice. Read the agreements and risk disclosure shown in the app before you use these services.
+</Note>

@@ -1,74 +1,103 @@
 ---
-title: "Money Movement"
-description: "How to add money, see the fee before you confirm, send payments and follow them in your transactions."
+title: "Send a payment"
+description: "Pay by bank transfer, read the review screen, and follow or cancel a payment."
 ---
 
-You can add money to your account, move it between wallets and pay other people or companies. You always see the fee before you confirm a payment.
+This page covers bank payments. For crypto, see [Send stablecoins or crypto](/guides/send-crypto).
 
-## Payment methods
-
-These bank transfer methods are supported today:
-
-| Method | Typical use |
-| --- | --- |
-| **ACH** | U.S. bank transfers |
-| **Wire** | High-value and international bank transfers |
-| **SEPA** | Euro transfers to and from banks in Europe |
-
-A method can be supported and still not be open for your account. Payment methods are approved separately, so one can open before another. The app shows which methods you can use and, if one is closed, what you can do next.
-
-<Note>
-  Availability depends on your country and your account. Follow what the app shows if it differs from this page.
-</Note>
-
-## Add money
+## Send
 
 <Steps>
-  <Step title="Choose a wallet and a method">
-    Pick the wallet you want to fund, then choose a bank transfer or crypto.
+  <Step title="Choose the account">
+    Choose **Send** on the dashboard, or **Move money** in the top bar. Pick the account to send from.
   </Step>
-  <Step title="Get the details">
-    For a bank transfer, you see the account details to pay into. For crypto, you see a deposit address with its asset and network. Send only that asset, on that network.
+  <Step title="Choose the recipient">
+    Pick a saved recipient or add a new one. The legal name must match the receiving account.
   </Step>
-  <Step title="Send the money">
-    Make the payment from your bank or wallet. It appears in your transactions once it clears. You do not need to confirm it in the app.
-  </Step>
-</Steps>
-
-## Check the fee before you confirm
-
-Before you confirm a payment, the review screen shows the amount, the fee and the total that leaves your wallet.
-
-- **The fee is added on top.** The recipient is sent the amount you enter. Your wallet is charged that amount plus the fee.
-- **If you send your full balance,** the fee is taken out of it. The review screen shows the exact amounts.
-- **A quote expires.** If it does, check the updated amounts and confirm again.
-
-<Note>
-  The fee depends on the payment. The amount on the review screen is the one that applies.
-</Note>
-
-## Move money between wallets
-
-Choose the wallet to move money from and the wallet to move it to. Check the amounts, confirm, then follow the transfer in your transactions.
-
-## Pay someone
-
-<Steps>
-  <Step title="Add a recipient">
-    Enter the details of the person or company you are paying. The recipient is saved, so you can pay them again, edit the details or delete them later.
+  <Step title="Choose the method">
+    Pick one of the methods offered for that recipient and country.
   </Step>
   <Step title="Enter the amount">
-    Choose the payment method and enter the amount.
+    The cost and other details update as you type.
   </Step>
-  <Step title="Review and send">
-    Check the recipient, amount, fee and total, then confirm. Follow the payment in your transactions.
+  <Step title="Add the details">
+    Add a reference of up to 140 characters. You can also add a receipt email, attachments and an internal note that only your space sees.
+  </Step>
+  <Step title="Review and confirm">
+    Read the review screen. Confirm with your passkey, or with Face ID on your phone.
   </Step>
 </Steps>
 
-## Transactions
+<a id="methods" />
+## Choose a method
 
-Money you add, transfers, payments and fees appear in one list. Each entry shows its type and status, and you can filter the list. A payment and its fee are separate entries, which makes it easier to match them with your own books.
+| Method | When to use it |
+| --- | --- |
+| **ACH** | U.S. bank transfers that aren't urgent. Usually costs less than a wire |
+| **Wire** | U.S. bank transfers that need to arrive sooner |
+| **SEPA** | Euro transfers in Europe |
+| **SWIFT** | Transfers to other countries |
+| **Another Buburuza client** | Money that stays inside Buburuza |
 
-## Exchange rates
+The app shows only the methods you can use. ACH and wire details aren't interchangeable, so check them with the recipient.
 
-When a payment involves a conversion, the app shows the rate before you confirm.
+For a transfer abroad, the fields change with the country. For example, you enter an IBAN in Europe or a sort code in the United Kingdom. Some countries also ask for a purpose.
+
+<a id="funding" />
+<a id="review" />
+## Read the review screen
+
+The review screen shows:
+
+- the recipient, method and amount
+- what the payment costs, or the credits it uses
+- the exchange rate, if money is converted
+- when the payment is expected to arrive
+- any approval rule that applies
+- payment checks, such as new or changed bank details
+
+Read each warning before you confirm. The arrival time is an estimate for that payment. Weekends and bank holidays don't count as business days. On an international transfer, the recipient's bank or a bank in between may take its own fee.
+
+<Warning>
+  If a recipient's bank details change, confirm the change with them through a channel you already trust. Emails that ask you to change bank details are a common scam.
+</Warning>
+
+## When a payment needs approval
+
+If an approval rule covers the payment, the money is held until someone else approves. Once approved, it goes out. Nobody can approve their own request. See [Approvals and limits](/guides/approvals-and-limits).
+
+## Cancel a payment
+
+You can cancel a payment that is scheduled or waiting for approval. Open it and choose **Cancel**.
+
+Once a payment has left, you can't stop it from the app. If you think it went to the wrong account, [contact support](/support) right away. We can try to recall a bank transfer, but we can't promise that the money comes back.
+
+## Sending abroad from a personal space in the U.S.
+
+Before you confirm, the app shows a disclosure with the amount, the total, the conversion and what the recipient is expected to receive.
+
+- You can cancel within 30 minutes for a full refund, unless the money was already picked up or deposited. Choose **Cancel transfer** on the receipt.
+- You can report an error within 180 days of the date the money was due to be available.
+
+## After you send
+
+- Open the payment to see its status and reference.
+- Choose **Share** to send a receipt or a tracking link. You can see what the recipient will see before you share it.
+- If the app closes while you confirm, check **Transactions** before you send again. This way you don't pay twice.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Recipients" icon="address-book" href="/guides/recipients">
+    Save, update or ask for payment details.
+  </Card>
+  <Card title="Scheduled and group payments" icon="calendar" href="/guides/scheduled-payments">
+    Pay later, on a schedule or to several people.
+  </Card>
+  <Card title="Payment statuses" icon="list-check" href="/guides/transactions">
+    See what each status means.
+  </Card>
+  <Card title="Payment problems" icon="circle-question" href="/guides/payment-problems">
+    What to do when a payment is held, fails or comes back.
+  </Card>
+</CardGroup>

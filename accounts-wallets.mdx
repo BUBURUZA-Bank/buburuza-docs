@@ -1,57 +1,64 @@
 ---
-title: "Accounts and Wallets"
-description: "The payment account a verified space receives, the wallets it holds, and how balances are reported."
+title: "Accounts and balances"
+description: "What each account in your space holds, and how your available and total balances are worked out."
 ---
 
-## The payment account
+Open **Accounts** to see every account in your space with its balance and the amount available.
 
-Each verified space, company or personal, has one **payment account**. It holds the wallets, balances and account documents for that space.
+| Account | What it holds |
+| --- | --- |
+| **Fiat account** | Dollars, and other currencies where offered. It has its own details for receiving bank transfers |
+| **Stablecoin account** | Stablecoins in your **Primary wallet** |
+| **Crypto Custody** | Crypto that Buburuza holds for you, where [available](/guides/crypto-features) |
+| **Cards** | The money on your card balances |
 
-You can move money once the app shows that the account is active. A payment method can still be closed after that, because methods are approved separately. See [Money movement](/payments).
+## Fiat account
 
-## Wallets
+Your fiat account includes **Checking**. It can also include **Savings**, a separate place to keep money apart. Savings doesn't pay interest.
 
-An account holds wallets of two kinds.
+To open another one, choose **Accounts → Add account**. Your plan sets how many accounts you can have. The Plans page shows the number.
 
-| Wallet | How you add money | What it holds |
-| --- | --- | --- |
-| **Fiat** | By bank transfer, using the details shown in the app | A balance in a supported currency |
-| **Stablecoin** | To a deposit address, on the network shown in the app | Stablecoins issued by other companies |
+## Stablecoin account
 
-A first fiat wallet and a first stablecoin wallet are created when the account activates. You can add more wallets to the same account as you need them.
+Your **Primary wallet** shows each coin and its network. The app lists the coins and networks you can use.
 
 <Warning>
-  Buburuza does not issue a stablecoin. U.S. and Canadian clients can use USDC only. Other stablecoins depend on your country. The issuer is responsible for the value and redemption of its stablecoin.
+  In the U.S. and Canada, you can use USDC only. A coin on one network isn't the same as that coin on another network. Always check both.
 </Warning>
 
-## Balances
+Buburuza doesn't issue stablecoins. The company that issues a stablecoin is responsible for its value and redemption.
 
-Each wallet can show three amounts:
+<a id="balances" />
+## Available and total balance
 
-| Balance | Meaning |
+| Balance | What it means |
 | --- | --- |
-| **Available** | What you can spend now |
-| **Pending** | Money on its way in that has not cleared yet |
-| **On hold** | Money set aside for something already in progress |
+| **Available** | What you can use now. It is your balance minus money held for payments waiting for approval, pending items and anything in Earn |
+| **Held** | Money set aside for a payment that is waiting for approval. It is released if the payment is declined or expires |
+| **Pending** | Money that hasn't settled yet |
+| **Total balance** | Everything in the space, including stablecoins and crypto at their current value and money on card balances |
 
-You can only spend your available balance. Pending money becomes available once it clears.
+Every screen shows the same available amount. Pending card purchases reduce the card's balance, not your account.
 
-## Statements and letters
+### When a balance goes below zero
 
-Two documents are produced per account:
+A sender's bank can take back a payment after it reached your account. If you have already used the money, your balance can go below zero until you cover it. Buburuza doesn't offer overdrafts.
 
-- an **account statement** for a period you choose,
-- an **account confirmation letter**, for anyone who asks for proof of the account before paying you.
+### When a statement shows a different balance
 
-## What gates an account
+A statement includes settled transactions up to its end date. The app also shows pending items and money held for approval. Compare the same account on the same date.
 
-Check both verification and activation before moving money.
+## See how your money is split
 
-1. **Verification.** Complete the checks for your space and accept the required agreements.
-2. **Activation.** Check that your account is active and the payment method you need is available.
+**Allocation** shows how your money is divided between fiat, stablecoins and crypto. You can set targets there, or choose **Rebalance** to move money between your own accounts. Card balances aren't included.
 
 ## Related
 
-<Card title="Money movement" icon="arrow-right-arrow-left" href="/payments">
-  What you can do once a wallet holds a balance.
-</Card>
+<CardGroup cols={2}>
+  <Card title="Account details and letters" icon="file-lines" href="/guides/account-details">
+    Get the details to give a sender and proof of your account.
+  </Card>
+  <Card title="Move and convert money" icon="arrow-right-arrow-left" href="/guides/move-between-accounts">
+    Transfer between your accounts, change currency or set rules.
+  </Card>
+</CardGroup>
