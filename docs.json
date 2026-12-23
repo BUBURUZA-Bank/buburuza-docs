@@ -113,6 +113,27 @@
               "guides/close-your-account",
               "support"
             ]
+          },
+          {
+            "group": "For financial companies",
+            "pages": [
+              "guides/partners"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Developers",
+        "groups": [
+          {
+            "group": "Sandbox",
+            "pages": [
+              "developers/sandbox"
+            ]
+          },
+          {
+            "group": "Sandbox API reference",
+            "openapi": "developers/sandbox-openapi.yaml"
           }
         ]
       },
@@ -137,6 +158,11 @@
     ]
   },
   "description": "Guides to accounts, payments, cards, teams, security and support in Buburuza.",
+  "api": {
+    "playground": {
+      "display": "simple"
+    }
+  },
   "appearance": {
     "default": "light",
     "strict": false
