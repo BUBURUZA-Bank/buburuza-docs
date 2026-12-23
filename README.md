@@ -7,8 +7,8 @@ Source of the public Buburuza documentation site (Mintlify), served at [docs.bub
 ## Structure
 
 - `docs.json` — navigation, theme, and site config
-- `*.mdx` — guide pages (Documentation tab)
-- `api/*.mdx` — developer docs and API reference (Developer tab)
+- `*.mdx` and `guides/*.mdx` — guide pages
+- `developers/` — sandbox API quickstart and reference (Developers tab)
 
 ## Development
 

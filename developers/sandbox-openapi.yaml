@@ -1,0 +1,184 @@
+openapi: 3.1.0
+info:
+  title: Buburuza Sandbox API
+  version: "1"
+  description: Read test balances and make test payments. No real money moves.
+servers:
+  - url: https://app.buburuza.com/api/v1/public/sandbox/v1
+security:
+  - testKey: []
+paths:
+  /accounts:
+    get:
+      operationId: listSandboxAccounts
+      tags: [Accounts]
+      summary: List test accounts
+      description: Returns both test accounts and their balances.
+      responses:
+        "200":
+          description: The two test accounts
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, correlation_id]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Account" }
+                  correlation_id: { $ref: "#/components/schemas/CorrelationId" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/LiveKeyRefused" }
+  /accounts/{account_id}:
+    get:
+      operationId: getSandboxAccount
+      tags: [Accounts]
+      summary: Get a test account
+      description: Returns one test account and its balance.
+      parameters:
+        - name: account_id
+          in: path
+          required: true
+          schema: { $ref: "#/components/schemas/AccountId" }
+      responses:
+        "200":
+          description: The test account
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, correlation_id]
+                properties:
+                  data: { $ref: "#/components/schemas/Account" }
+                  correlation_id: { $ref: "#/components/schemas/CorrelationId" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/LiveKeyRefused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /payments:
+    post:
+      operationId: createSandboxPayment
+      tags: [Payments]
+      summary: Make a test payment
+      description: Takes the amount from a test balance at once. The same key with the same account and amount returns the first payment.
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: A value you choose, different for each payment.
+          schema: { type: string, minLength: 1, maxLength: 128 }
+          example: order-1001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [account_id, amount]
+              properties:
+                account_id: { $ref: "#/components/schemas/AccountId" }
+                amount:
+                  type: string
+                  description: More than zero, as text, with up to two decimal places.
+                  maxLength: 16
+                  pattern: '^(?:0|[1-9][0-9]{0,11})(?:\.[0-9]{1,2})?$'
+                  example: "250.00"
+      responses:
+        "201":
+          description: The completed test payment
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PaymentResponse" }
+        "400":
+          description: "`idempotency_key_required`"
+          content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/LiveKeyRefused" }
+        "409":
+          description: "`idempotency_key_reused`"
+          content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+        "413":
+          description: "`body_too_large`"
+          content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+        "422":
+          description: "`invalid_request` or `insufficient_funds`"
+          content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+  /payments/{payment_id}:
+    get:
+      operationId: getSandboxPayment
+      tags: [Payments]
+      summary: Get a test payment
+      description: Returns a test payment made with any of your company's test keys.
+      parameters:
+        - name: payment_id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: The test payment
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PaymentResponse" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/LiveKeyRefused" }
+        "404": { $ref: "#/components/responses/NotFound" }
+components:
+  securitySchemes:
+    testKey:
+      type: http
+      scheme: bearer
+      description: A test key that starts with `bz_test_`.
+  responses:
+    Unauthorized:
+      description: "`unauthorized`: the key is missing, wrong or revoked"
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    LiveKeyRefused:
+      description: "`live_key_refused`: the sandbox accepts test keys only"
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+    NotFound:
+      description: "`not_found`"
+      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
+  schemas:
+    AccountId:
+      type: string
+      enum: [sandbox_checking, sandbox_wallet]
+      example: sandbox_checking
+    CorrelationId:
+      type: string
+      description: Include this when you contact support about a request.
+    Account:
+      type: object
+      required: [account_id, asset, amount]
+      properties:
+        account_id: { $ref: "#/components/schemas/AccountId" }
+        asset: { type: string, description: USD or USDC, example: USD }
+        amount: { type: string, example: "100000.00" }
+    Payment:
+      type: object
+      required: [payment_id, account_id, asset, amount, created_at, status]
+      properties:
+        payment_id: { type: string, format: uuid }
+        account_id: { $ref: "#/components/schemas/AccountId" }
+        asset: { type: string, example: USD }
+        amount: { type: string, example: "250.00" }
+        created_at: { type: string, format: date-time }
+        status: { type: string, enum: [completed] }
+    PaymentResponse:
+      type: object
+      required: [data, correlation_id]
+      properties:
+        data: { $ref: "#/components/schemas/Payment" }
+        correlation_id: { $ref: "#/components/schemas/CorrelationId" }
+    Error:
+      type: object
+      required: [type, correlation_id, error]
+      properties:
+        type: { type: string, enum: [Error] }
+        correlation_id: { $ref: "#/components/schemas/CorrelationId" }
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string }
