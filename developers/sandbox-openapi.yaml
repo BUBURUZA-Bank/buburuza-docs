@@ -11,6 +11,7 @@ paths:
   /accounts:
     get:
       operationId: listSandboxAccounts
+      tags: [Accounts]
       summary: List test accounts
       description: Returns both test accounts and their balances.
       responses:
@@ -31,6 +32,7 @@ paths:
   /accounts/{account_id}:
     get:
       operationId: getSandboxAccount
+      tags: [Accounts]
       summary: Get a test account
       description: Returns one test account and its balance.
       parameters:
@@ -55,6 +57,7 @@ paths:
   /payments:
     post:
       operationId: createSandboxPayment
+      tags: [Payments]
       summary: Make a test payment
       description: Takes the amount from a test balance at once. The same key with the same account and amount returns the first payment.
       parameters:
@@ -103,6 +106,7 @@ paths:
   /payments/{payment_id}:
     get:
       operationId: getSandboxPayment
+      tags: [Payments]
       summary: Get a test payment
       description: Returns a test payment made with any of your company's test keys.
       parameters:
