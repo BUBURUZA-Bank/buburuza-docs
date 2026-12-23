@@ -1,105 +1,74 @@
 ---
 title: "Money Movement"
-description: "Rails and their standing, funding an account, pricing a payment, sending transfers and payouts, and reading the transaction list."
+description: "How to add money, see the fee before you confirm, send payments and follow them in your transactions."
 ---
 
-Money movement has three parts: getting money in, sending it out, and knowing what it cost. Pricing comes first in every outbound flow — you never submit a payment without a quote in hand.
+You can add money to your account, move it between wallets and pay other people or companies. You always see the fee before you confirm a payment.
 
-## Rails and their standing
+## Payment methods
 
-A **rail** is a route money travels. Two are offered today:
+These bank transfer methods are supported today:
 
-| Rail | Typical use |
+| Method | Typical use |
 | --- | --- |
-| `ach` | Domestic US bank transfers |
-| `wire` | High-value and international bank transfers |
+| **ACH** | U.S. bank transfers |
+| **Wire** | High-value and international bank transfers |
+| **SEPA** | Euro transfers to and from banks in Europe |
 
-Further rails are enabled progressively. Which ones are open to you is shown in the app, and that list — not this page — is the authoritative answer for your space.
-
-A rail being offered does not mean it is open to you. Two separate gates decide that, and the difference matters:
-
-<AccordionGroup>
-  <Accordion title="The deployment switch" icon="toggle-on">
-    Whether the rail is switched on for the environment you are using at all. A rail that is off is off for everyone.
-  </Accordion>
-  <Accordion title="The provider endorsement" icon="stamp">
-    Whether the payment provider has endorsed your space for that family of rails. Endorsements are issued per family, and a payout over a rail you hold no endorsement for is refused by the provider. A space registered before a rail was switched on holds no endorsement for it and has to ask for one.
-  </Accordion>
-</AccordionGroup>
-
-Listing your rails returns every rail this environment offers, each with its standing and, where it is closed, the reason. One state deserves attention: when an endorsement has not been read back from the provider yet, the rail is reported as available, because an unread endorsement never refuses a payout — but nothing should promise the rail works until it is confirmed. Where a rail needs documents or approval, you can request it and attach what it asks for.
-
-## Funding
-
-Getting money in is a two-step flow, then a wait.
-
-<Steps>
-  <Step title="Choose a funding method">
-    Pick the wallet and the method — a fiat rail, or crypto.
-  </Step>
-  <Step title="Fetch the instructions">
-    For a fiat rail you receive the account details to pay into. For crypto you receive a deposit address together with its chain and asset. Send only the named asset, on the named chain.
-  </Step>
-  <Step title="Send from your side">
-    Initiate the payment at your bank or wallet. Inbound funds land in your transaction list on their own once they clear — there is no deposit to confirm on the platform.
-  </Step>
-</Steps>
-
-## Pricing: the fee quote
-
-Every outbound payment is priced before it exists.
-
-<Steps>
-  <Step title="Request a preview">
-    Ask for a fee preview for the amount and route you intend. You receive a quote carrying a `fee_quote_id`, the net amount, the fee, and the total that will be debited.
-  </Step>
-  <Step title="Submit against the quote">
-    Create the payment citing that `fee_quote_id`. The price you were shown is the price you are charged.
-  </Step>
-</Steps>
-
-Three properties of a quote are worth committing to memory:
-
-- **Fee on top.** The recipient receives exactly the amount you entered. Your wallet is debited that amount **plus** the fee. Net and fee always sum to the total debited.
-- **Single use.** A quote is consumed by one payment. A second payment needs a second quote.
-- **Ten minutes.** A quote expires ten minutes after it is issued. Submitting against a lapsed quote is refused, and the fix is to price again.
+A method can be supported and still not be open for your account. Payment methods are approved separately, so one can open before another. The app shows which methods you can use and, if one is closed, what you can do next.
 
 <Note>
-  The fee is set per payment from the destination and the risk of the route, so it is not a single published percentage. The preview is the authoritative price for your payment, and it is the number to show your own users.
+  Availability depends on your country and your account. Follow what the app shows if it differs from this page.
 </Note>
 
-## Transfers
-
-A transfer moves money between wallets. Price it, submit it against the quote, then follow its status in the transaction list.
-
-## Payouts
-
-A payout sends money to someone outside the platform.
+## Add money
 
 <Steps>
-  <Step title="Create a recipient">
-    Record who is being paid, once. Recipients are reusable, and you can update or delete them later.
+  <Step title="Choose a wallet and a method">
+    Pick the wallet you want to fund, then choose a bank transfer or crypto.
   </Step>
-  <Step title="Price the payout">
-    Request a withdrawal fee preview for the amount and rail.
+  <Step title="Get the details">
+    For a bank transfer, you see the account details to pay into. For crypto, you see a deposit address with its asset and network. Send only that asset, on that network.
   </Step>
-  <Step title="Send and track">
-    Submit against the quote and follow the payout in your transaction list.
+  <Step title="Send the money">
+    Make the payment from your bank or wallet. It appears in your transactions once it clears. You do not need to confirm it in the app.
   </Step>
 </Steps>
 
-### Recipients and beneficiaries
+## Check the fee before you confirm
 
-These are two layers of the same idea, and the split matters when something needs repairing:
+Before you confirm a payment, the review screen shows the amount, the fee and the total that leaves your wallet.
 
-- A **recipient** is your record of a payee — the one you create, edit, and reuse.
-- A **beneficiary** is the link between that record and the provider's own account reference. When a provider changes a reference, the beneficiary can be unlinked and relinked without you rebuilding the recipient.
+- **The fee is added on top.** The recipient is sent the amount you enter. Your wallet is charged that amount plus the fee.
+- **If you send your full balance,** the fee is taken out of it. The review screen shows the exact amounts.
+- **A quote expires.** If it does, check the updated amounts and confirm again.
+
+<Note>
+  The fee depends on the payment. The amount on the review screen is the one that applies.
+</Note>
+
+## Move money between wallets
+
+Choose the wallet to move money from and the wallet to move it to. Check the amounts, confirm, then follow the transfer in your transactions.
+
+## Pay someone
+
+<Steps>
+  <Step title="Add a recipient">
+    Enter the details of the person or company you are paying. The recipient is saved, so you can pay them again, edit the details or delete them later.
+  </Step>
+  <Step title="Enter the amount">
+    Choose the payment method and enter the amount.
+  </Step>
+  <Step title="Review and send">
+    Check the recipient, amount, fee and total, then confirm. Follow the payment in your transactions.
+  </Step>
+</Steps>
 
 ## Transactions
 
-Every money event lands in one list: funding, transfers, payouts, and fees alike. Each carries a **kind** and a **status**, and you can filter by account, wallet, kind, or status. A payment and its fee are separate entries, so the ledger reconciles against your own books without inference.
+Money you add, transfers, payments and fees appear in one list. Each entry shows its type and status, and you can filter the list. A payment and its fee are separate entries, which makes it easier to match them with your own books.
 
-## Rates
+## Exchange rates
 
-Current exchange rates are shown in the app, so you can see what a conversion will produce before you commit to it.
-
+When a payment involves a conversion, the app shows the rate before you confirm.

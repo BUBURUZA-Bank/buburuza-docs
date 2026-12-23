@@ -18,8 +18,8 @@ This is the shortest path through the platform.
   <Step title="Set up a sign-in method">
     Follow the prompts to set up a **passkey** or another sign-in method offered for your account.
   </Step>
-  <Step title="Save your recovery codes">
-    You are shown single-use recovery codes once. They are the only way back in if you lose every credential — store them somewhere you can reach without your device.
+  <Step title="Save your recovery code">
+    The app shows your recovery code once. You need it to get back in if you lose your passkey and your authenticator app. Keep it somewhere you can reach without your device.
   </Step>
 </Steps>
 
@@ -50,35 +50,35 @@ Choose which kind of space you need. You can create the other one later.
 
 Once the payment account is active:
 
-1. Open the account and choose a **funding method** for the wallet you want to fund.
-2. Fetch the **deposit instructions** for that method. For a fiat rail you get the account details to pay into; for crypto you get a deposit address, with its chain and asset.
-3. Send the funds from your bank or wallet.
+1. Choose the wallet you want to fund and how you want to add money.
+2. Get the details. For a bank transfer, you see the account details to pay into. For crypto, you see a deposit address with its asset and network.
+3. Send the money from your bank or wallet.
 
-Inbound money appears in your transaction list on its own once it clears. There is no deposit step to perform on the platform side.
+The money appears in your transactions once it clears. You do not need to confirm it in the app.
 
 ## 4. Send your first payment
 
 <Steps>
-  <Step title="Price it first">
-    Request a **fee preview** for the transfer or payout. You get a quote carrying a `fee_quote_id`, the net amount, the fee, and the total that will be debited.
+  <Step title="Enter the payment">
+    Choose who you are paying, the payment method and the amount.
   </Step>
-  <Step title="Confirm against the quote">
-    Submit the payment with that `fee_quote_id`. The quote is single-use and expires ten minutes after it is issued; if it lapses, request a new one.
+  <Step title="Review and confirm">
+    Check the recipient, amount, fee and total before you confirm. If the quote expires, check the updated amounts and confirm again.
   </Step>
-  <Step title="Track it">
-    Follow the payment in your transaction list. Every money event — funding, transfer, payout, fee — appears there with its own kind and status.
+  <Step title="Follow it">
+    Open your transactions to see the payment and its status. The fee appears as a separate entry.
   </Step>
 </Steps>
 
 <Note>
-  The fee is charged **on top** of the amount you enter. The recipient receives exactly the amount you typed, and your wallet is debited that amount plus the fee.
+  The fee is added **on top** of the amount you enter. The recipient is sent the amount you enter, and your wallet is charged that amount plus the fee. If you send your full balance, the fee is taken out of it.
 </Note>
 
 ## Next
 
 <CardGroup cols={2}>
   <Card title="Money movement" icon="arrow-right-arrow-left" href="/payments">
-    Rails, endorsements, fee quotes, and payout mechanics in full.
+    Payment methods, fees, recipients and transactions.
   </Card>
   <Card title="Teams and spaces" icon="users" href="/team">
     Invite colleagues, assign roles, and switch spaces.
