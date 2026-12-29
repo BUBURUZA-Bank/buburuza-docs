@@ -6,10 +6,10 @@ sidebarTitle: "Sandbox quickstart"
 
 The sandbox is a safe place to try the Buburuza API. It has its own test keys and test balances. It never moves real money and never touches your accounts.
 
-The sandbox covers two things: reading balances and making test payments. It doesn't send webhooks.
+You can list test accounts, check a balance, create a payment and look it up later. The sandbox doesn't send webhooks.
 
 <Note>
-  This is a test API only. An API for live payments isn't available yet. You can use the sandbox when you see **Developers** in the **Settings** of your business space. Until then, requests return an error. If you don't see it, [contact support](/support).
+  These instructions cover test payments only. If you can't find **Sandbox** or **Create test key** under **Settings → Developers** in your business space, [contact support](/support).
 </Note>
 
 ## Before you start
@@ -26,11 +26,11 @@ You need a business space where you are an **Owner** or **Admin**. The sandbox i
     Choose **Create test key**, give it a name and confirm that it's you.
   </Step>
   <Step title="Save the key">
-    Copy the key now. You can only see it once. Test keys start with `bz_test_`.
+    Copy the test key and the sandbox URL shown with it. The key starts with `bz_test_`. You can only see the full key once.
   </Step>
 </Steps>
 
-A test key doesn't expire. It works until someone revokes it. You can have 20 active test keys. To replace one, create a new key, switch your system to it and then revoke the old one.
+Your company can have up to 20 active test keys. If the connection drops while you create one, check **Test keys** before trying again. If you lost the secret, revoke that key and create another.
 
 <Warning>
   Keep keys on your server. Never put one in a website, an app or a chat.
@@ -38,16 +38,19 @@ A test key doesn't expire. It works until someone revokes it. You can have 20 ac
 
 ## Make your first request
 
-Send the key in the `Authorization` header.
+Run these examples in the same Bash session. Enter the sandbox URL shown in the app, including the path ending in `/public/sandbox/v1`. Paste the test key at the second prompt. Bash hides it while you type.
 
 ```bash
-export BUBURUZA_TEST_KEY="your test key"
+read -r -p "Sandbox URL: " SANDBOX_URL
+SANDBOX_URL=${SANDBOX_URL%/}
+read -r -s -p "Test key: " BUBURUZA_TEST_KEY
+printf '\n'
 
-curl https://app.buburuza.com/api/v1/public/sandbox/v1/accounts \
+curl -sS "$SANDBOX_URL/accounts" \
   -H "Authorization: Bearer $BUBURUZA_TEST_KEY"
 ```
 
-You get the two test accounts:
+A fresh sandbox starts with two accounts. Your balances may differ if someone in your company has already run a test.
 
 ```json
 {
@@ -61,17 +64,17 @@ You get the two test accounts:
 
 ## Make a test payment
 
-Send the account and the amount. Add an `Idempotency-Key`, a value that you choose and that is different for each payment.
+Choose a new order reference for each payment. The `Idempotency-Key` must be 1 to 128 characters long. Keep it with the order so you can retry if the connection drops. Send only `account_id` and `amount` in a JSON body of at most 4,096 bytes.
 
 ```bash
-curl https://app.buburuza.com/api/v1/public/sandbox/v1/payments \
+curl -sS "$SANDBOX_URL/payments" \
   -H "Authorization: Bearer $BUBURUZA_TEST_KEY" \
   -H "Idempotency-Key: order-1001" \
   -H "Content-Type: application/json" \
   -d '{"account_id": "sandbox_checking", "amount": "250.00"}'
 ```
 
-The payment is completed at once and the test balance goes down:
+A successful request returns `201`. Save the `payment_id` from your response. The ID below is an example.
 
 ```json
 {
@@ -87,25 +90,52 @@ The payment is completed at once and the test balance goes down:
 }
 ```
 
+## Check the payment and balance
+
+Paste the `payment_id` from the previous response. Use the same business space for both requests.
+
+```bash
+read -r -p "Payment ID: " PAYMENT_ID
+curl -sS "$SANDBOX_URL/payments/$PAYMENT_ID" \
+  -H "Authorization: Bearer $BUBURUZA_TEST_KEY"
+
+curl -sS "$SANDBOX_URL/accounts/sandbox_checking" \
+  -H "Authorization: Bearer $BUBURUZA_TEST_KEY"
+```
+
+Check that the payment has status `completed`. Starting at `100000.00`, a single payment of `250.00` leaves `99750.00` in the checking account if there are no other changes.
+
 ## Retry safely
 
-If you don't get an answer, send the same request again with the same `Idempotency-Key`. You get the first payment back, and the balance goes down only once.
+If you don't get an answer, send the same request again with the same `Idempotency-Key`. You get `201` and the original `payment_id` back. Check the balance again to confirm it went down only once.
 
-If you use the same key for a different account or amount, the request fails with `idempotency_key_reused`.
+If you reuse that key for a different account or amount, you get `409` with `idempotency_key_reused`. Use a new reference when you intend to make another payment, even after resetting the balances.
 
 ## Amounts
 
-- Send amounts as text, not as numbers: `"250.00"`, not `250.00`.
-- Use up to two decimal places.
-- The amount must be more than zero.
+- Send a positive decimal string such as `"250.00"` or `"0.01"`.
+- Use up to 12 digits before the decimal point and up to two after it.
+- Omit commas, currency symbols and extra leading zeros.
 
 ## Test money and activity
 
-Open **Settings → Developers → Sandbox** to:
+Everyone testing in the same business space shares the balances. Check with your team before you reset them. Open **Settings → Developers → Sandbox** to manage test data.
 
 - **Add test money:** adds USD 10,000.00 to the test checking account.
 - **Reset sandbox data:** returns both balances to the amounts shown above. You can still read earlier test payments.
-- **See recent requests:** the last 20 requests and their results.
+- **Recent requests** shows the last 20 authenticated requests and their results.
+
+## Revoke a test key
+
+Test keys work until you revoke them. To replace a key in use, create a new one and switch your integration to it first.
+
+Under **Test keys**, find the old key by name and its last four characters. Choose **Revoke** and confirm. Repeat the accounts request with that key. It should now return `401` with `unauthorized`.
+
+Clear the values when you finish.
+
+```bash
+unset BUBURUZA_TEST_KEY SANDBOX_URL PAYMENT_ID
+```
 
 ## Errors
 
@@ -129,7 +159,7 @@ Every error has a code for your system and a message for a person.
 | 403 | `live_key_refused` | Use a key that starts with `bz_test_` |
 | 404 | `not_found` | Check the account or payment ID |
 | 409 | `idempotency_key_reused` | Use a new `Idempotency-Key` for a different payment |
-| 413 | `body_too_large` | Send only `account_id` and `amount` |
+| 413 | `body_too_large` | Keep the JSON body within 4,096 bytes |
 | 422 | `invalid_request` | Check the account ID and the amount, and remove other fields |
 | 422 | `insufficient_funds` | Add test money or use a smaller amount |
 

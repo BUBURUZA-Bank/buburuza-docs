@@ -5,6 +5,7 @@ info:
   description: Read test balances and make test payments. No real money moves.
 servers:
   - url: https://app.buburuza.com/api/v1/public/sandbox/v1
+    description: Use the sandbox URL shown when you create a test key in your business space.
 security:
   - testKey: []
 paths:
@@ -64,10 +65,11 @@ paths:
         - name: Idempotency-Key
           in: header
           required: true
-          description: A value you choose, different for each payment.
+          description: Use a new value for each payment in this business space. Keep the same value when retrying that payment.
           schema: { type: string, minLength: 1, maxLength: 128 }
           example: order-1001
       requestBody:
+        description: Send only the account ID and amount. The JSON body must be at most 4,096 bytes.
         required: true
         content:
           application/json:
@@ -79,13 +81,15 @@ paths:
                 account_id: { $ref: "#/components/schemas/AccountId" }
                 amount:
                   type: string
-                  description: More than zero, as text, with up to two decimal places.
-                  maxLength: 16
+                  description: Positive decimal string with up to 12 integer digits and up to two decimal places.
+                  maxLength: 15
+                  not:
+                    enum: ["0", "0.0", "0.00"]
                   pattern: '^(?:0|[1-9][0-9]{0,11})(?:\.[0-9]{1,2})?$'
                   example: "250.00"
       responses:
         "201":
-          description: The completed test payment
+          description: The completed test payment. A matching retry returns the original payment ID and leaves the balance unchanged.
           content:
             application/json:
               schema: { $ref: "#/components/schemas/PaymentResponse" }
@@ -98,7 +102,7 @@ paths:
           description: "`idempotency_key_reused`"
           content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
         "413":
-          description: "`body_too_large`"
+          description: "`body_too_large` when the request body exceeds 4,096 bytes"
           content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } }
         "422":
           description: "`invalid_request` or `insufficient_funds`"
