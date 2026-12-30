@@ -120,3 +120,60 @@ jobs:
           fi
 
           echo "No forbidden patterns found."
+
+      - name: Check partner reference and guides
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import html
+          import json
+          import re
+          import unicodedata
+          from pathlib import Path
+          from urllib.parse import unquote
+
+          root = Path("developers")
+          def check(value, filename):
+              value = unicodedata.normalize("NFKC", html.unescape(unquote(value)))
+              # Only these literal wire header names belong in receiver instructions.
+              if filename == "webhooks.mdx":
+                  value = re.sub(r"X-Pay-Core-(Event-Id|Timestamp|Key-Id|Signature)\b", "", value)
+              blocked = (
+                  r"internal|confidential|private note|todo\b|fixme|placeholder|bbdev-\d|adr-\d|"
+                  r"pay[-_ ]?core|app[-_ ]?backend|backend[-_ ]?change|auth[-_ ]?backend|\bbff\b|"
+                  r"\b(?:bridge|hifi|plaid|auth0|sumsub|vanta|rain|custody|connect financial|aws)\b|"
+                  r"\.example\b|\bexample\.(?:com|net|org)|\.invalid\b|localhost|\.local\b|"
+                  r"\.test\b|\.svc\b|127\.0\.0\.1|0\.0\.0\.0|https?://(?![\x22])|<!--|\{\/\*"
+              )
+              if re.search(blocked, value, re.I):
+                  raise SystemExit(f"Unsafe partner content in {filename}")
+          def unique(entries):
+              if len(dict(entries)) != len(entries):
+                  raise SystemExit("Duplicate JSON field")
+              return dict(entries)
+
+          file = root / "partner-openapi.json"
+          spec = json.loads(file.read_text(), object_pairs_hook=unique)
+          check(json.dumps(spec, ensure_ascii=False), file.name)
+          for guide in root.glob("*.mdx"):
+              if guide.name != "sandbox.mdx":
+                  check(guide.read_text(), guide.name)
+          approved = {
+              "/v2/events": {"get": "listEvents"},
+              "/v2/events/{event_id}": {"get": "getEvent"},
+              "/v2/webhook-subscriptions": {"get": "listWebhookSubscriptions", "post": "createWebhookSubscription"},
+              "/v2/webhook-subscriptions/{webhook_subscription_id}": {
+                  "get": "getWebhookSubscription", "patch": "updateWebhookSubscription", "delete": "deleteWebhookSubscription"
+              },
+              "/v2/webhook-subscriptions/{webhook_subscription_id}/rotate-secret": {"post": "rotateWebhookSubscriptionSecret"},
+          }
+          routes = {path: {verb: op["operationId"] for verb, op in item.items()} for path, item in spec["paths"].items()}
+          if routes != approved or [s["url"] for s in spec["servers"]] != ["/"]:
+              raise SystemExit("Unexpected partner operation or base URL")
+          for item in spec["paths"].values():
+              for op in item.values():
+                  if not all(x in op["description"] for x in ["Example request", "Example response"]):
+                      raise SystemExit("Missing partner example")
+                  if "$PARTNER_URL/" not in op["x-codeSamples"][0]["source"]:
+                      raise SystemExit("Expected a partner-specific base URL")
+          PY
