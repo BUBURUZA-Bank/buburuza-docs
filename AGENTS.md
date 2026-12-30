@@ -16,10 +16,11 @@ in the repository, that you would not show a customer or a competitor.
 
 - The site's pages, navigation, theme and the `docs-safety` gate. The base branch is `main`; there is no
   `dev`. Merging into `main` deploys production.
-- The only API it documents is the **sandbox API** for customers' own systems: `developers/sandbox.mdx` and
+- The Developers tab includes the **sandbox API** for customers' own systems: `developers/sandbox.mdx` and
   `developers/sandbox-openapi.yaml` (the Developers tab). It uses test keys and test balances and moves no
   money. The earlier `api/*.mdx` pages were removed on 2026-09-07 because they described an internal
-  interface; do not bring them back. Contracts of every other interface stay in the private architecture
+  interface; do not bring them back. Partner events and webhook subscriptions use the reviewed `developers/partner-openapi.json`.
+  Regenerate this file through the partner reference workflow. Contracts of every other interface stay in the private architecture
   repository. The API playground is set to `simple` in `docs.json` so that readers never type a key into
   this site; keep it that way.
 - Facts come from the product as it runs. Pages were last aligned against the `dev` branches of the
@@ -39,7 +40,7 @@ in the repository, that you would not show a customer or a competitor.
 | `quickstart.mdx`, `onboarding-and-security.mdx`, `guides/find-your-way.mdx` | Account setup: open an account, verify, find things in the app |
 | `accounts-wallets.mdx`, `payments.mdx`, `team.mdx`, `support.mdx` | Main product pages. Their URLs are older than their titles; keep them |
 | `guides/*.mdx` | Product guides, each in one navigation group. They follow the published Help Center articles |
-| `developers/` | Sandbox API quickstart and its OpenAPI file, from which Mintlify builds the reference pages |
+| `developers/` | Sandbox and partner guides and their separate OpenAPI references |
 | `compliance-security.mdx`, `legal.mdx` | Trust and legal. `legal.mdx` states what Buburuza is and is not, who holds which permission and what is not offered; it says it governs any conflicting page |
 | `.mintignore` | Files Mintlify must not publish (gitignore syntax) |
 | `.github/workflows/docs-safety.yml` | The only CI workflow in the repository |
@@ -93,7 +94,7 @@ already made on this site.
   eligibility page instead of listing countries. A capability that exists in code but is switched off in the
   production configuration (for example payment rails beyond those enabled there) is not described as
   available. Do not promise behaviour that production does not enforce.
-- **The internal platform surface.** Except for the sandbox API described above: no endpoints, request or response shapes, error codes, bearer or
+- **The internal platform surface.** Except for the two public API references and their guides: no endpoints, request or response shapes, error codes, bearer or
   session tokens, correlation ids, SDK or OpenAPI references, environment names, internal hostnames,
   internal service names or configuration flags. Where a page once said "available over the API", it now
   points at the dashboard the reader actually uses.

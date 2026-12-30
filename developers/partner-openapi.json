@@ -1,0 +1,1504 @@
+{
+  "openapi": "3.0.3",
+  "servers": [
+    {
+      "url": "/",
+      "description": "Relative to your assigned partner base URL"
+    }
+  ],
+  "info": {
+    "title": "Buburuza partner API",
+    "version": "2.0.0",
+    "description": "Use the base URL assigned to your organisation. Examples use variables for signatures and the receiver URL."
+  },
+  "paths": {
+    "/v2/events": {
+      "get": {
+        "operationId": "listEvents",
+        "tags": [
+          "Events"
+        ],
+        "summary": "Read the event feed in order",
+        "description": "Read events in order to recover missed deliveries. Filter by customer, start time or up to 50 comma-separated event types. Save the cursor after processing the page.\n\nRequired scope `events.read`.\n\n**Example request**\n\n```http\nGET /v2/events?limit=10\nAuthorization: Bearer $ACCESS_TOKEN\nSignature-Input: $SIGNATURE_INPUT\nSignature: $SIGNATURE\n```\n\n**Example response (200)**\n\n```json\n{\n  \"correlation_id\": \"10000000-0000-4000-8000-000000000001\",\n  \"data\": {\n    \"items\": [\n      {\n        \"event_id\": \"evt_3f0c9a7e2b4d4f1a9c8e6b5d4a3f2e1c\",\n        \"event_type\": \"payment.status_changed\",\n        \"object_type\": \"payment\",\n        \"object_id\": \"pay_7Hq2mX9pLk3V\",\n        \"object_version\": 1,\n        \"occurred_at\": \"2026-12-01T10:00:00Z\",\n        \"data\": {}\n      }\n    ]\n  }\n}\n```",
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "cURL",
+            "source": "curl --request GET \\\n  --url \"$PARTNER_URL/v2/events?limit=10\" \\\n  --header \"Authorization: Bearer $ACCESS_TOKEN\" \\\n  --header \"Signature-Input: $SIGNATURE_INPUT\" \\\n  --header \"Signature: $SIGNATURE\""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvelopeEventPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Check token expiry, request signature, clock and nonce. Sign the retry again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Check the scope, signing key permissions and customer restrictions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Correct the fields listed in the error map before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Wait for the Retry-After interval before sending another request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            }
+          },
+          "500": {
+            "description": "Retry with backoff. Keep the same idempotency key for the same change.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Wait until the service recovers. Retry the same change with the same idempotency key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "event_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/EventType"
+              },
+              "maxItems": 50
+            },
+            "style": "form",
+            "explode": false
+          },
+          {
+            "name": "customer_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/CustomerId"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/CreatedFrom"
+          },
+          {
+            "$ref": "#/components/parameters/Cursor"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          }
+        ]
+      }
+    },
+    "/v2/events/{event_id}": {
+      "get": {
+        "operationId": "getEvent",
+        "tags": [
+          "Events"
+        ],
+        "summary": "Read one event",
+        "description": "Look up one notification by the event ID received in a delivery or the event feed. Compare versions only for the same object.\n\nRequired scope `events.read`.\n\n**Example request**\n\n```http\nGET /v2/events/evt_3f0c9a7e2b4d4f1a9c8e6b5d4a3f2e1c\nAuthorization: Bearer $ACCESS_TOKEN\nSignature-Input: $SIGNATURE_INPUT\nSignature: $SIGNATURE\n```\n\n**Example response (200)**\n\n```json\n{\n  \"correlation_id\": \"10000000-0000-4000-8000-000000000001\",\n  \"data\": {\n    \"event_id\": \"evt_3f0c9a7e2b4d4f1a9c8e6b5d4a3f2e1c\",\n    \"event_type\": \"payment.status_changed\",\n    \"object_type\": \"payment\",\n    \"object_id\": \"pay_7Hq2mX9pLk3V\",\n    \"object_version\": 1,\n    \"occurred_at\": \"2026-12-01T10:00:00Z\",\n    \"data\": {}\n  }\n}\n```",
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "cURL",
+            "source": "curl --request GET \\\n  --url \"$PARTNER_URL/v2/events/evt_3f0c9a7e2b4d4f1a9c8e6b5d4a3f2e1c\" \\\n  --header \"Authorization: Bearer $ACCESS_TOKEN\" \\\n  --header \"Signature-Input: $SIGNATURE_INPUT\" \\\n  --header \"Signature: $SIGNATURE\""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvelopeEvent"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Check token expiry, request signature, clock and nonce. Sign the retry again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Check the scope, signing key permissions and customer restrictions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Check the ID and whether the object belongs to your organisation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Correct the fields listed in the error map before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Wait for the Retry-After interval before sending another request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            }
+          },
+          "500": {
+            "description": "Retry with backoff. Keep the same idempotency key for the same change.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Wait until the service recovers. Retry the same change with the same idempotency key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/EventId"
+          }
+        ]
+      }
+    },
+    "/v2/webhook-subscriptions": {
+      "get": {
+        "operationId": "listWebhookSubscriptions",
+        "tags": [
+          "Webhook subscriptions"
+        ],
+        "summary": "List webhook subscriptions",
+        "description": "Check where your organisation receives notifications. Each item shows the destination, event types and whether delivery is enabled.\n\nRequired scope `webhooks.read`.\n\n**Example request**\n\n```http\nGET /v2/webhook-subscriptions?limit=10\nAuthorization: Bearer $ACCESS_TOKEN\nSignature-Input: $SIGNATURE_INPUT\nSignature: $SIGNATURE\n```\n\n**Example response (200)**\n\n```json\n{\n  \"correlation_id\": \"10000000-0000-4000-8000-000000000001\",\n  \"data\": {\n    \"items\": [\n      {\n        \"webhook_subscription_id\": \"whs_7Hq2mX9pLk3V\",\n        \"endpoint_url\": \"$WEBHOOK_URL\",\n        \"event_types\": [\n          \"payment.status_changed\"\n        ],\n        \"enabled\": true,\n        \"key_id\": \"key_demo_01\",\n        \"created_at\": \"2026-12-01T10:00:00Z\"\n      }\n    ]\n  }\n}\n```",
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "cURL",
+            "source": "curl --request GET \\\n  --url \"$PARTNER_URL/v2/webhook-subscriptions?limit=10\" \\\n  --header \"Authorization: Bearer $ACCESS_TOKEN\" \\\n  --header \"Signature-Input: $SIGNATURE_INPUT\" \\\n  --header \"Signature: $SIGNATURE\""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvelopeWebhookSubscriptionPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Check token expiry, request signature, clock and nonce. Sign the retry again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Check the scope, signing key permissions and customer restrictions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Correct the fields listed in the error map before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Wait for the Retry-After interval before sending another request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            }
+          },
+          "500": {
+            "description": "Retry with backoff. Keep the same idempotency key for the same change.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Wait until the service recovers. Retry the same change with the same idempotency key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Cursor"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          }
+        ]
+      },
+      "post": {
+        "operationId": "createWebhookSubscription",
+        "tags": [
+          "Webhook subscriptions"
+        ],
+        "summary": "Create a webhook subscription",
+        "description": "Register a public HTTPS endpoint for one or more event types. Store the returned signing secret securely before processing the first delivery.\n\nRequired scope `webhooks.write`.\n\n**Example request**\n\n```http\nPOST /v2/webhook-subscriptions\nAuthorization: Bearer $ACCESS_TOKEN\nSignature-Input: $SIGNATURE_INPUT\nSignature: $SIGNATURE\nIdempotency-Key: $IDEMPOTENCY_KEY\nContent-Type: application/json\nContent-Digest: $CONTENT_DIGEST\n\n{\n  \"endpoint_url\": \"$WEBHOOK_URL\",\n  \"event_types\": [\n    \"payment.status_changed\"\n  ]\n}\n```\n\n**Example response (201)**\n\n```json\n{\n  \"correlation_id\": \"10000000-0000-4000-8000-000000000001\",\n  \"data\": {\n    \"webhook_subscription\": {\n      \"webhook_subscription_id\": \"whs_7Hq2mX9pLk3V\",\n      \"endpoint_url\": \"$WEBHOOK_URL\",\n      \"event_types\": [\n        \"payment.status_changed\"\n      ],\n      \"enabled\": true,\n      \"key_id\": \"key_demo_01\",\n      \"created_at\": \"2026-12-01T10:00:00Z\"\n    },\n    \"signing_secret\": \"REDACTED\"\n  }\n}\n```",
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"$PARTNER_URL/v2/webhook-subscriptions\" \\\n  --header \"Authorization: Bearer $ACCESS_TOKEN\" \\\n  --header \"Signature-Input: $SIGNATURE_INPUT\" \\\n  --header \"Signature: $SIGNATURE\" \\\n  --header \"Idempotency-Key: $IDEMPOTENCY_KEY\" \\\n  --header \"Content-Type: application/json\" \\\n  --header \"Content-Digest: $CONTENT_DIGEST\" \\\n  --data-binary \"$REQUEST_BODY\""
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvelopeWebhookSubscriptionWithSecret"
+                }
+              }
+            },
+            "headers": {
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/IdempotentReplayed"
+              }
+            }
+          },
+          "401": {
+            "description": "Check token expiry, request signature, clock and nonce. Sign the retry again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Check the scope, signing key permissions and customer restrictions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Check the ID and whether the object belongs to your organisation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Check the resource state. Reuse an idempotency key only for an identical request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Correct the fields listed in the error map before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Wait for the Retry-After interval before sending another request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            }
+          },
+          "500": {
+            "description": "Retry with backoff. Keep the same idempotency key for the same change.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Wait until the service recovers. Retry the same change with the same idempotency key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateWebhookSubscriptionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/webhook-subscriptions/{webhook_subscription_id}": {
+      "get": {
+        "operationId": "getWebhookSubscription",
+        "tags": [
+          "Webhook subscriptions"
+        ],
+        "summary": "Read a webhook subscription",
+        "description": "Check the current destination, event selection and signing key ID. Reading a subscription does not reveal its secret.\n\nRequired scope `webhooks.read`.\n\n**Example request**\n\n```http\nGET /v2/webhook-subscriptions/whs_7Hq2mX9pLk3V\nAuthorization: Bearer $ACCESS_TOKEN\nSignature-Input: $SIGNATURE_INPUT\nSignature: $SIGNATURE\n```\n\n**Example response (200)**\n\n```json\n{\n  \"correlation_id\": \"10000000-0000-4000-8000-000000000001\",\n  \"data\": {\n    \"webhook_subscription_id\": \"whs_7Hq2mX9pLk3V\",\n    \"endpoint_url\": \"$WEBHOOK_URL\",\n    \"event_types\": [\n      \"payment.status_changed\"\n    ],\n    \"enabled\": true,\n    \"key_id\": \"key_demo_01\",\n    \"created_at\": \"2026-12-01T10:00:00Z\"\n  }\n}\n```",
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "cURL",
+            "source": "curl --request GET \\\n  --url \"$PARTNER_URL/v2/webhook-subscriptions/whs_7Hq2mX9pLk3V\" \\\n  --header \"Authorization: Bearer $ACCESS_TOKEN\" \\\n  --header \"Signature-Input: $SIGNATURE_INPUT\" \\\n  --header \"Signature: $SIGNATURE\""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvelopeWebhookSubscription"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Check token expiry, request signature, clock and nonce. Sign the retry again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Check the scope, signing key permissions and customer restrictions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Check the ID and whether the object belongs to your organisation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Correct the fields listed in the error map before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Wait for the Retry-After interval before sending another request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            }
+          },
+          "500": {
+            "description": "Retry with backoff. Keep the same idempotency key for the same change.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Wait until the service recovers. Retry the same change with the same idempotency key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/WebhookSubscriptionId"
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "updateWebhookSubscription",
+        "tags": [
+          "Webhook subscriptions"
+        ],
+        "summary": "Change a webhook subscription",
+        "description": "Change only the fields you send. Set enabled to false to pause delivery while you repair a receiver. Send true to resume.\n\nRequired scope `webhooks.write`.\n\n**Example request**\n\n```http\nPATCH /v2/webhook-subscriptions/whs_7Hq2mX9pLk3V\nAuthorization: Bearer $ACCESS_TOKEN\nSignature-Input: $SIGNATURE_INPUT\nSignature: $SIGNATURE\nIdempotency-Key: $IDEMPOTENCY_KEY\nContent-Type: application/json\nContent-Digest: $CONTENT_DIGEST\n\n{\n  \"enabled\": false\n}\n```\n\n**Example response (200)**\n\n```json\n{\n  \"correlation_id\": \"10000000-0000-4000-8000-000000000001\",\n  \"data\": {\n    \"webhook_subscription_id\": \"whs_7Hq2mX9pLk3V\",\n    \"endpoint_url\": \"$WEBHOOK_URL\",\n    \"event_types\": [\n      \"payment.status_changed\"\n    ],\n    \"enabled\": false,\n    \"key_id\": \"key_demo_01\",\n    \"created_at\": \"2026-12-01T10:00:00Z\"\n  }\n}\n```",
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "cURL",
+            "source": "curl --request PATCH \\\n  --url \"$PARTNER_URL/v2/webhook-subscriptions/whs_7Hq2mX9pLk3V\" \\\n  --header \"Authorization: Bearer $ACCESS_TOKEN\" \\\n  --header \"Signature-Input: $SIGNATURE_INPUT\" \\\n  --header \"Signature: $SIGNATURE\" \\\n  --header \"Idempotency-Key: $IDEMPOTENCY_KEY\" \\\n  --header \"Content-Type: application/json\" \\\n  --header \"Content-Digest: $CONTENT_DIGEST\" \\\n  --data-binary \"$REQUEST_BODY\""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvelopeWebhookSubscription"
+                }
+              }
+            },
+            "headers": {
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/IdempotentReplayed"
+              }
+            }
+          },
+          "401": {
+            "description": "Check token expiry, request signature, clock and nonce. Sign the retry again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Check the scope, signing key permissions and customer restrictions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Check the ID and whether the object belongs to your organisation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Check the resource state. Reuse an idempotency key only for an identical request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Correct the fields listed in the error map before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Wait for the Retry-After interval before sending another request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            }
+          },
+          "500": {
+            "description": "Retry with backoff. Keep the same idempotency key for the same change.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Wait until the service recovers. Retry the same change with the same idempotency key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/WebhookSubscriptionId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateWebhookSubscriptionRequest"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteWebhookSubscription",
+        "tags": [
+          "Webhook subscriptions"
+        ],
+        "summary": "Delete a webhook subscription",
+        "description": "Stop deliveries and remove this subscription. The response shows the disabled subscription. To receive events again, create a new subscription.\n\nRequired scope `webhooks.write`.\n\n**Example request**\n\n```http\nDELETE /v2/webhook-subscriptions/whs_7Hq2mX9pLk3V\nAuthorization: Bearer $ACCESS_TOKEN\nSignature-Input: $SIGNATURE_INPUT\nSignature: $SIGNATURE\nIdempotency-Key: $IDEMPOTENCY_KEY\n```\n\n**Example response (200)**\n\n```json\n{\n  \"correlation_id\": \"10000000-0000-4000-8000-000000000001\",\n  \"data\": {\n    \"webhook_subscription_id\": \"whs_7Hq2mX9pLk3V\",\n    \"endpoint_url\": \"$WEBHOOK_URL\",\n    \"event_types\": [\n      \"payment.status_changed\"\n    ],\n    \"enabled\": false,\n    \"key_id\": \"key_demo_01\",\n    \"created_at\": \"2026-12-01T10:00:00Z\"\n  }\n}\n```",
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "cURL",
+            "source": "curl --request DELETE \\\n  --url \"$PARTNER_URL/v2/webhook-subscriptions/whs_7Hq2mX9pLk3V\" \\\n  --header \"Authorization: Bearer $ACCESS_TOKEN\" \\\n  --header \"Signature-Input: $SIGNATURE_INPUT\" \\\n  --header \"Signature: $SIGNATURE\" \\\n  --header \"Idempotency-Key: $IDEMPOTENCY_KEY\""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvelopeWebhookSubscription"
+                }
+              }
+            },
+            "headers": {
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/IdempotentReplayed"
+              }
+            }
+          },
+          "401": {
+            "description": "Check token expiry, request signature, clock and nonce. Sign the retry again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Check the scope, signing key permissions and customer restrictions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Check the ID and whether the object belongs to your organisation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Check the resource state. Reuse an idempotency key only for an identical request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Correct the fields listed in the error map before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Wait for the Retry-After interval before sending another request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            }
+          },
+          "500": {
+            "description": "Retry with backoff. Keep the same idempotency key for the same change.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Wait until the service recovers. Retry the same change with the same idempotency key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/WebhookSubscriptionId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ]
+      }
+    },
+    "/v2/webhook-subscriptions/{webhook_subscription_id}/rotate-secret": {
+      "post": {
+        "operationId": "rotateWebhookSubscriptionSecret",
+        "tags": [
+          "Webhook subscriptions"
+        ],
+        "summary": "Rotate the signing secret",
+        "description": "Save the new secret alongside the previous one. Verify deliveries with the matching key ID during the 24-hour overlap, then retire the previous secret.\n\nRequired scope `webhooks.write`.\n\n**Example request**\n\n```http\nPOST /v2/webhook-subscriptions/whs_7Hq2mX9pLk3V/rotate-secret\nAuthorization: Bearer $ACCESS_TOKEN\nSignature-Input: $SIGNATURE_INPUT\nSignature: $SIGNATURE\nIdempotency-Key: $IDEMPOTENCY_KEY\n```\n\n**Example response (200)**\n\n```json\n{\n  \"correlation_id\": \"10000000-0000-4000-8000-000000000001\",\n  \"data\": {\n    \"webhook_subscription\": {\n      \"webhook_subscription_id\": \"whs_7Hq2mX9pLk3V\",\n      \"endpoint_url\": \"$WEBHOOK_URL\",\n      \"event_types\": [\n        \"payment.status_changed\"\n      ],\n      \"enabled\": true,\n      \"key_id\": \"key_demo_02\",\n      \"created_at\": \"2026-12-01T10:00:00Z\"\n    },\n    \"signing_secret\": \"REDACTED\"\n  }\n}\n```",
+        "x-codeSamples": [
+          {
+            "lang": "Shell",
+            "label": "cURL",
+            "source": "curl --request POST \\\n  --url \"$PARTNER_URL/v2/webhook-subscriptions/whs_7Hq2mX9pLk3V/rotate-secret\" \\\n  --header \"Authorization: Bearer $ACCESS_TOKEN\" \\\n  --header \"Signature-Input: $SIGNATURE_INPUT\" \\\n  --header \"Signature: $SIGNATURE\" \\\n  --header \"Idempotency-Key: $IDEMPOTENCY_KEY\""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvelopeWebhookSubscriptionWithSecret"
+                }
+              }
+            },
+            "headers": {
+              "Idempotent-Replayed": {
+                "$ref": "#/components/headers/IdempotentReplayed"
+              }
+            }
+          },
+          "401": {
+            "description": "Check token expiry, request signature, clock and nonce. Sign the retry again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Check the scope, signing key permissions and customer restrictions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Check the ID and whether the object belongs to your organisation.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Check the resource state. Reuse an idempotency key only for an identical request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Correct the fields listed in the error map before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Wait for the Retry-After interval before sending another request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "$ref": "#/components/headers/RetryAfter"
+              }
+            }
+          },
+          "500": {
+            "description": "Retry with backoff. Keep the same idempotency key for the same change.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Wait until the service recovers. Retry the same change with the same idempotency key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/WebhookSubscriptionId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "accessToken": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "requestSignature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Signature",
+        "description": "Send Signature-Input and Signature on every request."
+      }
+    },
+    "schemas": {
+      "EventType": {
+        "type": "string",
+        "maxLength": 64,
+        "pattern": "^[a-z_]+\\.[a-z_]+$"
+      },
+      "CustomerId": {
+        "type": "string",
+        "maxLength": 64,
+        "pattern": "^cus_[A-Za-z0-9]{8,48}$"
+      },
+      "Timestamp": {
+        "type": "string",
+        "format": "date-time",
+        "maxLength": 40
+      },
+      "EnvelopeEventPage": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          {
+            "type": "object",
+            "required": [
+              "data"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/EventPage"
+              }
+            }
+          }
+        ]
+      },
+      "Envelope": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "correlation_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "correlation_id"
+        ]
+      },
+      "EventPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            },
+            "maxItems": 200
+          },
+          "next_cursor": {
+            "type": "string",
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "Event": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "event_id": {
+            "$ref": "#/components/schemas/EventId"
+          },
+          "event_type": {
+            "$ref": "#/components/schemas/EventType"
+          },
+          "object_type": {
+            "type": "string",
+            "maxLength": 32,
+            "pattern": "^[a-z_]+$"
+          },
+          "object_id": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "customer_id": {
+            "$ref": "#/components/schemas/CustomerId"
+          },
+          "object_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "occurred_at": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {}
+          }
+        },
+        "required": [
+          "event_id",
+          "event_type",
+          "object_type",
+          "object_id",
+          "object_version",
+          "occurred_at",
+          "data"
+        ]
+      },
+      "EventId": {
+        "type": "string",
+        "maxLength": 64,
+        "pattern": "^evt_[A-Za-z0-9]{8,48}$"
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "correlation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "error": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "message": {
+                "type": "string",
+                "maxLength": 512
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "correlation_id",
+          "error"
+        ]
+      },
+      "ValidationErrorResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "ValidationError"
+            ]
+          },
+          "correlation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "error": {
+            "type": "object",
+            "maxProperties": 100,
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ValidationIssue"
+              },
+              "maxItems": 20
+            }
+          }
+        },
+        "required": [
+          "type",
+          "correlation_id",
+          "error"
+        ]
+      },
+      "ValidationIssue": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ]
+      },
+      "EnvelopeEvent": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          {
+            "type": "object",
+            "required": [
+              "data"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/Event"
+              }
+            }
+          }
+        ]
+      },
+      "EnvelopeWebhookSubscriptionPage": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          {
+            "type": "object",
+            "required": [
+              "data"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/WebhookSubscriptionPage"
+              }
+            }
+          }
+        ]
+      },
+      "WebhookSubscriptionPage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebhookSubscription"
+            },
+            "maxItems": 200
+          },
+          "next_cursor": {
+            "type": "string",
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "WebhookSubscription": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "webhook_subscription_id": {
+            "$ref": "#/components/schemas/WebhookSubscriptionId"
+          },
+          "endpoint_url": {
+            "type": "string",
+            "maxLength": 2048,
+            "pattern": "^https://",
+            "format": "uri"
+          },
+          "event_types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventType"
+            },
+            "maxItems": 100,
+            "minItems": 1
+          },
+          "label": {
+            "$ref": "#/components/schemas/Label"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "key_id": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "created_at": {
+            "$ref": "#/components/schemas/Timestamp"
+          },
+          "updated_at": {
+            "$ref": "#/components/schemas/Timestamp"
+          }
+        },
+        "required": [
+          "webhook_subscription_id",
+          "endpoint_url",
+          "event_types",
+          "enabled",
+          "key_id",
+          "created_at"
+        ]
+      },
+      "WebhookSubscriptionId": {
+        "type": "string",
+        "maxLength": 64,
+        "pattern": "^whs_[A-Za-z0-9]{8,48}$"
+      },
+      "Label": {
+        "type": "string",
+        "maxLength": 120
+      },
+      "CreateWebhookSubscriptionRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "endpoint_url": {
+            "type": "string",
+            "maxLength": 2048,
+            "pattern": "^https://",
+            "format": "uri"
+          },
+          "event_types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventType"
+            },
+            "maxItems": 100,
+            "minItems": 1
+          },
+          "label": {
+            "$ref": "#/components/schemas/Label"
+          }
+        },
+        "required": [
+          "endpoint_url",
+          "event_types"
+        ]
+      },
+      "EnvelopeWebhookSubscriptionWithSecret": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          {
+            "type": "object",
+            "required": [
+              "data"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/WebhookSubscriptionWithSecret"
+              }
+            }
+          }
+        ]
+      },
+      "WebhookSubscriptionWithSecret": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "webhook_subscription": {
+            "$ref": "#/components/schemas/WebhookSubscription"
+          },
+          "signing_secret": {
+            "type": "string",
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "webhook_subscription",
+          "signing_secret"
+        ]
+      },
+      "EnvelopeWebhookSubscription": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Envelope"
+          },
+          {
+            "type": "object",
+            "required": [
+              "data"
+            ],
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/WebhookSubscription"
+              }
+            }
+          }
+        ]
+      },
+      "UpdateWebhookSubscriptionRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "endpoint_url": {
+            "type": "string",
+            "maxLength": 2048,
+            "pattern": "^https://",
+            "format": "uri"
+          },
+          "event_types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EventType"
+            },
+            "maxItems": 100,
+            "minItems": 1
+          },
+          "label": {
+            "$ref": "#/components/schemas/Label"
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "parameters": {
+      "CreatedFrom": {
+        "name": "created_from",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "$ref": "#/components/schemas/Timestamp"
+        }
+      },
+      "Cursor": {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "maxLength": 512
+        }
+      },
+      "Limit": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 50
+        }
+      },
+      "EventId": {
+        "name": "event_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/EventId"
+        }
+      },
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1
+        }
+      },
+      "WebhookSubscriptionId": {
+        "name": "webhook_subscription_id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "$ref": "#/components/schemas/WebhookSubscriptionId"
+        }
+      }
+    },
+    "headers": {
+      "RetryAfter": {
+        "schema": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "IdempotentReplayed": {
+        "schema": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "accessToken": [],
+      "requestSignature": []
+    }
+  ]
+}

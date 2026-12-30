@@ -1,0 +1,29 @@
+---
+title: "Handle errors and limits"
+sidebarTitle: "Errors and limits"
+description: "Read error responses and retry partner requests without repeating a change."
+---
+
+For test payments use the [sandbox error table](/developers/sandbox#errors). Partner requests have separate authentication and limits.
+
+## Retry a change
+
+Use one `Idempotency-Key` per intended change, including PATCH and DELETE. Pick a new UUID and keep it with the exact request. Keys can contain 1 to 128 characters. After a timeout, retry the same method, target and body with the same key and a fresh signature and nonce. A replay includes `Idempotent-Replayed: true`. Check the current state before retrying after the 72-hour replay window.
+
+## Diagnose a response
+
+Save the HTTP status, `correlation_id` and error code for support. Never log tokens, signatures or signing secrets.
+
+| Status | Action |
+| --- | --- |
+| 401 | Check token expiry, audience, signing key and clock. Use a new nonce for every attempt. |
+| 403 | Check the scope and customer restrictions. Subscriptions require an organisation-wide token. |
+| 404 | Check the ID and your access to that object. |
+| 409 | Check for `idempotency_key_reused`. Restore the original request or use a fresh key for a separate change. If a returned secret has expired, rotate it. |
+| 422 | Read the field names in `error`. Each maps to a list of issues with `code` and `message`. Correct the input. |
+| 429 | Wait the number of seconds in `Retry-After`. Reduce concurrent calls for this organisation and token subject. |
+| 500 or 503 | Retry with increasing delays and a retry limit. Contact support if the error persists. |
+
+## Page through results
+
+Lists return 50 items by default. Choose a `limit` from 1 to 200. Pass the returned cursor unchanged as a URL-encoded query parameter. The event feed accepts up to 50 comma-separated event types. A webhook subscription accepts 1 to 100 event types.

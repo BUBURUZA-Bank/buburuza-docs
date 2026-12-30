@@ -1,0 +1,60 @@
+---
+title: "Receive and verify webhooks"
+sidebarTitle: "Webhooks"
+description: "Subscribe to events, authenticate deliveries and recover missed changes."
+---
+
+Webhooks deliver event notifications to your server. Use [partner credentials](/developers/partner-access) for subscriptions. The payment sandbox does not send notifications.
+
+## Register a receiver
+
+Send a signed `POST /v2/webhook-subscriptions` with a new idempotency key. Set `endpoint_url` to your public HTTPS receiver and `event_types` to a list such as `["payment.status_changed"]`. In the reference, replace `$WEBHOOK_URL` with that URL. Private and loopback destinations are refused.
+
+The service returns `201`. Store `data.signing_secret` in your secret manager under `data.webhook_subscription.key_id`. Save the subscription ID to change or pause delivery later. Subsequent reads omit the secret.
+
+## Verify before processing
+
+Read the raw request bytes before parsing JSON. These four HTTP headers identify a delivery.
+
+| Header | Use |
+| --- | --- |
+| `X-Pay-Core-Timestamp` | Unix seconds. Reject a difference of more than 300 seconds from your clock. |
+| `X-Pay-Core-Key-Id` | Select the secret for this receiver. Reject unknown keys. |
+| `X-Pay-Core-Signature` | Verify the signature over the timestamp and the unchanged body. |
+| `X-Pay-Core-Event-Id` | Match it to the authenticated body’s `event_id`. |
+
+The following Python function expects a case-insensitive header mapping. Supply only keys for this receiver.
+
+```python
+import hashlib
+import hmac
+import json
+import time
+
+def verify(headers, raw_body, keys):
+    timestamp = headers.get("X-Pay-Core-Timestamp", "")
+    secret = keys.get(headers.get("X-Pay-Core-Key-Id"))
+    if not secret or not timestamp.isascii() or not timestamp.isdigit() or len(timestamp) > 12:
+        return None
+    if abs(int(time.time()) - int(timestamp)) > 300:
+        return None
+    signed = timestamp.encode("ascii") + b"." + raw_body
+    digest = hmac.new(secret.encode(), signed, hashlib.sha256).hexdigest()
+    supplied = headers.get("X-Pay-Core-Signature", "")
+    if not supplied.isascii() or not hmac.compare_digest("v1=" + digest, supplied):
+        return None
+    event = json.loads(raw_body)
+    if not event.get("event_id") or event["event_id"] != headers.get("X-Pay-Core-Event-Id"):
+        return None
+    return event
+```
+
+Reject invalid deliveries. For valid ones, save the event durably and return a 2xx response promptly. Process each `event_id` once, even if you see it again. Acknowledge valid duplicates. Compare `object_version` only within the same object and skip older updates.
+
+## Rotate or pause
+
+Call `POST /v2/webhook-subscriptions/{webhook_subscription_id}/rotate-secret` with a fresh idempotency key. Save the new key and secret. Accept both key IDs for 24 hours, then remove the old secret. To pause delivery, send `{"enabled":false}` with PATCH to the subscription. Send `{"enabled":true}` to resume.
+
+## Recover missed events
+
+Poll `GET /v2/events` regularly, even when deliveries look healthy. If an operation is pending and deliveries stop, poll more frequently within your limits. Follow each `next_cursor` with the same filters. If the last page has no cursor, retain the previous checkpoint and tolerate duplicates on the next poll. Use the same deduplication store for both channels. Use `GET /v2/events/{event_id}` to retrieve an individual event.

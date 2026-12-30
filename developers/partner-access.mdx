@@ -1,0 +1,30 @@
+---
+title: "Connect your partner system"
+sidebarTitle: "Access and signing"
+description: "Get access, sign your first event request and keep test payments separate."
+---
+
+If you want to **make a test payment**, start with the [sandbox quickstart](/developers/sandbox). It walks you through creating a test key, choosing an account, submitting a payment and checking the result.
+
+The partner API lets organisations with access read events and manage webhook subscriptions. Sandbox keys work only in the sandbox. Sandbox payments do not trigger partner webhooks.
+
+## Get access
+
+1. [Apply as a partner](/guides/partners) from your business space. An application alone does not activate access.
+2. During onboarding, confirm your assigned base URL, token issuer, audience, allowed scopes and signing key ID. If you lack any of them, [contact support](/support). Keep your private signing key on your server.
+3. Obtain a short-lived access token from your registered issuer. Request `events.read` for the event feed. To manage subscriptions, use an organisation-wide token with `webhooks.read` for reads or `webhooks.write` for changes.
+
+## Read your first event
+
+Send `GET /v2/events?limit=1` to your assigned base URL. Use a library that supports HTTP Message Signatures (RFC 9421). The reference uses variables for credentials and shows paths relative to your base URL.
+
+1. Set `Authorization` to `Bearer` followed by a space and your access token.
+2. For a nonempty body, set `Content-Digest` to the SHA-256 digest of the exact bytes you will send, using RFC 9530 format. For a change, include an `Idempotency-Key`.
+3. Sign `@method`, `@target-uri` (including the query) and `authorization`. Cover `content-digest` and `idempotency-key` whenever present. Use your registered Ed25519 or ECDSA P-256 key.
+4. Include `keyid`, `alg`, a fresh `nonce` and `created` in Unix seconds. Keep your clock within 60 seconds of server time. Send both `Signature-Input` and `Signature` from your library.
+
+Set `PARTNER_URL` to your assigned base URL without a trailing slash. For requests with a body, put the exact JSON string you signed into `REQUEST_BODY` and the matching digest header value into `CONTENT_DIGEST`. Generate a fresh `IDEMPOTENCY_KEY` for each new change. Supply the token and both signature headers through your secure runtime. Replace sample IDs with IDs from your own responses before signing.
+
+A successful response contains `data.items`. An empty list means no matching events are visible to this token. After you process a page, store its `next_cursor` if present. See [webhook recovery](/developers/webhooks) and [errors and limits](/developers/errors-and-limits).
+
+Never send credentials to support or put them in a browser, source repository or request log.

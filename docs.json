@@ -6,7 +6,11 @@
     "light": "#FF4DC7",
     "dark": "#C40000"
   },
-  "favicon": "https://media.brand.dev/e7260896-3e49-4c2d-94a5-6a9d5a766506.png",
+  "logo": {
+    "light": "/assets/logo-black.png",
+    "dark": "/assets/logo-white.png"
+  },
+  "favicon": "/assets/logo-mark.png",
   "navbar": {
     "primary": {
       "type": "button",
@@ -134,6 +138,18 @@
           {
             "group": "Sandbox API reference",
             "openapi": "developers/sandbox-openapi.yaml"
+          },
+          {
+            "group": "Partner integration",
+            "pages": [
+              "developers/partner-access",
+              "developers/webhooks",
+              "developers/errors-and-limits"
+            ]
+          },
+          {
+            "group": "Partner API reference",
+            "openapi": "developers/partner-openapi.json"
           }
         ]
       },
